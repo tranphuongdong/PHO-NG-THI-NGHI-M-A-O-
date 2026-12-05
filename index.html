@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phòng Thí Nghiệm Ảo KHTN 7 | GV: Trần Phương Đông</title>
+<style>
+:root {
+  --bg-deep: #050914;
+  --bg-lab: #0a1929;
+  --bg-panel: #142b47;
+  --bg-card: #1a3254;
+  --teal: #00d4aa;
+  --teal-dark: #00897b;
+  --cyan: #00bcd4;
+  --orange: #ff9800;
+  --red: #ef5350;
+  --green: #66bb6a;
+  --yellow: #ffd54f;
+  --purple: #ab47bc;
+  --pink: #ec407a;
+  --text: #e8eaf6;
+  --text-dim: #8fa3ba;
+  --border: rgba(0, 212, 170, 0.2);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  background: linear-gradient(135deg, #0a1929 0%, #142b47 50%, #1a3254 100%);
+  padding: 55px 20px 45px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+  border-bottom: 2px solid var(--teal);
+  box-shadow: 0 10px 40px rgba(0, 212, 170, 0.2);
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 212, 170, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 170, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 1;
+}
+header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(0, 212, 170, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 80% 70%, rgba(0, 188, 212, 0.12) 0%, transparent 50%);
+  z-index: 1;
+}
+.bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(0, 212, 170, 0.6), rgba(0, 212, 170, 0.1));
+  box-shadow: 0 0 20px rgba(0, 212, 170, 0.4);
+  animation: bubbleRise linear infinite;
+}
+@keyframes bubbleRise {
+  0% { transform: translateY(400px) scale(0.3); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translateY(-100px) scale(1); opacity: 0; }
+}
+.molecule {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  z-index: 2;
+  opacity: 0.3;
+  animation: molFloat 8s ease-in-out infinite;
+}
+.molecule.m1 { top: 15%; left: 5%; background: radial-gradient(circle, var(--teal), transparent 70%); }
+.molecule.m2 { top: 65%; right: 8%; background: radial-gradient(circle, var(--orange), transparent 70%); animation-delay: 2s; }
+.molecule.m3 { bottom: 20%; left: 15%; background: radial-gradient(circle, var(--purple), transparent 70%); animation-delay: 4s; }
+.molecule.m4 { top: 25%; right: 20%; background: radial-gradient(circle, var(--cyan), transparent 70%); animation-delay: 1s; }
+@keyframes molFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(20px, -15px) scale(1.15); }
+  50% { transform: translate(-15px, 20px) scale(0.9); }
+  75% { transform: translate(15px, 15px) scale(1.05); }
+}
+.header-inner {
+  position: relative;
+  z-index: 10;
+  max-width: 950px;
+  margin: 0 auto;
+}
+.school-name {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--teal);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+header h1 {
+  font-size: clamp(26px, 5vw, 46px);
+  font-weight: 900;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, var(--teal), var(--cyan), var(--yellow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+.tagline {
+  font-size: clamp(13px, 2vw, 17px);
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+.teacher-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 212, 170, 0.12);
+  backdrop-filter: blur(10px);
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid rgba(0, 212, 170, 0.4);
+  color: var(--text);
+}
+
+.lab-nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  background: var(--bg-lab);
+  padding: 15px 20px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+.nav-btn {
+  padding: 10px 18px;
+  background: var(--bg-panel);
+  border: 2px solid transparent;
+  border-radius: 25px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-btn:hover {
+  background: var(--bg-card);
+  transform: translateY(-2px);
+  border-color: var(--teal);
+}
+.nav-btn.active {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: var(--bg-deep);
+  box-shadow: 0 6px 20px rgba(0, 212, 170, 0.4);
+  border-color: var(--teal);
+}
+
+.lab-main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+.lab-section {
+  display: none;
+  animation: sectionIn 0.5s ease;
+}
+.lab-section.active { display: block; }
+@keyframes sectionIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard-hero {
+  text-align: center;
+  padding: 30px 20px 40px;
+}
+.dashboard-hero h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, var(--teal), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.dashboard-hero p {
+  color: var(--text-dim);
+  font-size: 15px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+.exp-card {
+  background: linear-gradient(135deg, var(--bg-panel), var(--bg-card));
+  border-radius: 20px;
+  padding: 28px 22px;
+  cursor: pointer;
+  transition: all 0.4s;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.exp-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal), var(--cyan));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+.exp-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--teal);
+  box-shadow: 0 15px 50px rgba(0, 212, 170, 0.3);
+}
+.exp-card:hover::before { transform: scaleX(1); }
+.exp-icon {
+  font-size: 50px;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 0 15px currentColor);
+}
+.exp-card h3 {
+  font-size: 18px;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.exp-card p {
+  color: var(--text-dim);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.exp-card .btn-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: rgba(0, 212, 170, 0.15);
+  color: var(--teal);
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.exp-card:hover .btn-enter {
+  background: var(--teal);
+  color: var(--bg-deep);
+}
+
+.lab-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding: 15px 20px;
+  background: var(--bg-panel);
+  border-radius: 15px;
+  border-left: 5px solid var(--teal);
+  box-shadow: var(--shadow);
+  flex-wrap: wrap;
+}
+.back-btn {
+  padding: 10px 20px;
+  background: var(--bg-card);
+  color: var(--text);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.back-btn:hover {
+  background: var(--teal);
+  color: var(--bg-deep);
+  transform: translateX(-3px);
+}
+.lab-toolbar h2 {
+  flex: 1;
+  font-size: 22px;
+  color: var(--teal);
+}
+.exp-tag {
+  padding: 6px 14px;
+  background: rgba(255, 152, 0, 0.2);
+  color: var(--orange);
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--orange);
+}
+
+.exp-workspace {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+@media (max-width: 950px) { .exp-workspace { grid-template-columns: 1fr; } }
+
+.canvas-wrap {
+  background: var(--bg-lab);
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.canvas-wrap canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.control-wrap {
+  background: var(--bg-panel);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.control-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--border);
+}
+.ctrl-group { margin-bottom: 18px; }
+.ctrl-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.ctrl-value {
+  color: var(--teal);
+  font-family: 'Courier New', monospace;
+  font-weight: 800;
+  background: rgba(0, 212, 170, 0.12);
+  padding: 3px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  min-width: 80px;
+  text-align: center;
+}
+input[type=range] {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(0, 212, 170, 0.15);
+  outline: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--teal);
+  cursor: pointer;
+  border: 3px solid var(--bg-panel);
+  box-shadow: 0 0 15px rgba(0, 212, 170, 0.6);
+  transition: transform 0.2s;
+}
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+.ctrl-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.btn-start, .btn-reset {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-start {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: var(--bg-deep);
+  box-shadow: 0 4px 15px rgba(0, 212, 170, 0.4);
+}
+.btn-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(0, 212, 170, 0.5);
+}
+.btn-reset {
+  background: var(--bg-card);
+  color: var(--text);
+}
+.btn-reset:hover {
+  background: rgba(239, 83, 80, 0.2);
+  color: var(--red);
+}
+
+.data-panel {
+  background: var(--bg-lab);
+  border-radius: 15px;
+  padding: 18px;
+  border: 1px solid var(--border);
+}
+.data-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--yellow);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(0, 212, 170, 0.15);
+  font-size: 13px;
+}
+.data-row:last-child { border-bottom: none; }
+.data-row b {
+  color: var(--teal);
+  font-family: 'Courier New', monospace;
+  font-weight: 800;
+}
+
+.theory-panel {
+  background: linear-gradient(135deg, var(--bg-panel), var(--bg-card));
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--cyan);
+  margin-top: 25px;
+}
+.theory-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--cyan);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.theory-content p {
+  font-size: 14.5px;
+  margin-bottom: 12px;
+}
+.theory-content ul {
+  padding-left: 25px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+.theory-content li {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.conclusion {
+  background: rgba(0, 212, 170, 0.1);
+  border-left: 4px solid var(--teal);
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.conclusion b { color: var(--teal); }
+
+/* REPORT PAGE */
+.report-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+.report-stat {
+  background: linear-gradient(135deg, var(--bg-panel), var(--bg-card));
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  border: 2px solid var(--teal);
+  box-shadow: var(--shadow);
+}
+.report-stat .num {
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--teal);
+  font-family: 'Courier New', monospace;
+  line-height: 1;
+}
+.report-stat .lbl {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+.timeline {
+  background: var(--bg-panel);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 25px;
+}
+.timeline h3 {
+  color: var(--teal);
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+.timeline-list {
+  position: relative;
+  padding-left: 40px;
+}
+.timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--teal);
+}
+.timeline-item {
+  position: relative;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  background: var(--bg-lab);
+  border-radius: 12px;
+  border-left: 4px solid var(--teal);
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -33px;
+  top: 20px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 15px rgba(0, 212, 170, 0.6);
+  border: 3px solid var(--bg-panel);
+}
+.timeline-item .ti-time {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+.timeline-item .ti-content {
+  font-size: 14px;
+  font-weight: 600;
+}
+.timeline-item.done { border-left-color: var(--green); }
+.timeline-item.done::before { background: var(--green); }
+.timeline-item.pending { border-left-color: var(--text-dim); opacity: 0.6; }
+.timeline-item.pending::before { background: var(--text-dim); }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* THEORY PAGE */
+.theory-grid {
+  display: grid;
+  gap: 20px;
+}
+.theory-block {
+  background: linear-gradient(135deg, var(--bg-panel), var(--bg-card));
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--teal);
+}
+.theory-block h3 {
+  color: var(--teal);
+  font-size: 18px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.theory-block ul {
+  padding-left: 25px;
+}
+.theory-block li {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.theory-block .formula-box {
+  background: rgba(0, 212, 170, 0.08);
+  padding: 12px 18px;
+  border-radius: 10px;
+  margin: 12px 0;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  color: var(--teal);
+  text-align: center;
+  border-left: 3px solid var(--teal);
+}
+
+/* QUIZ */
+.quiz-intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.quiz-intro h2 {
+  font-size: 32px;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.quiz-score {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--bg-panel), var(--bg-card));
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--teal);
+}
+.quiz-score-item { text-align: center; }
+.quiz-score-item .num {
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--teal);
+  font-family: 'Courier New', monospace;
+  line-height: 1;
+}
+.quiz-score-item .lbl {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+.quiz-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.q-item {
+  background: var(--bg-panel);
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--cyan);
+  transition: all 0.3s;
+}
+.q-item.correct { border-left-color: var(--green); }
+.q-item.wrong { border-left-color: var(--red); }
+.q-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.q-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: var(--bg-deep);
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.q-level {
+  padding: 4px 14px;
+  background: rgba(255, 152, 0, 0.15);
+  color: var(--orange);
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.q-text {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  line-height: 1.7;
+}
+.q-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.q-opt {
+  padding: 14px 18px;
+  background: var(--bg-lab);
+  border: 2px solid rgba(0, 212, 170, 0.15);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-size: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.q-opt:hover {
+  background: rgba(0, 212, 170, 0.08);
+  border-color: var(--teal);
+  transform: translateX(5px);
+}
+.q-opt.correct {
+  background: rgba(102, 187, 106, 0.15);
+  border-color: var(--green);
+  font-weight: 600;
+}
+.q-opt.wrong {
+  background: rgba(239, 83, 80, 0.15);
+  border-color: var(--red);
+}
+.q-opt.disabled { pointer-events: none; opacity: 0.85; }
+.opt-letter {
+  font-weight: 900;
+  color: var(--teal);
+  flex-shrink: 0;
+}
+.q-opt.correct .opt-letter { color: var(--green); }
+.q-opt.wrong .opt-letter { color: var(--red); }
+.q-explain {
+  margin-top: 15px;
+  padding: 14px 18px;
+  background: rgba(255, 213, 79, 0.1);
+  border-left: 4px solid var(--yellow);
+  border-radius: 10px;
+  font-size: 13.5px;
+  display: none;
+}
+.q-explain.show { display: block; animation: sectionIn 0.4s; }
+.q-explain strong { color: var(--yellow); }
+
+footer {
+  text-align: center;
+  padding: 40px 20px 30px;
+  background: var(--bg-lab);
+  color: var(--text-dim);
+  font-size: 13px;
+  margin-top: 50px;
+  border-top: 2px solid var(--border);
+}
+footer .footer-teacher {
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  header { padding: 40px 15px 35px; min-height: 320px; }
+  .lab-main { padding: 25px 15px; }
+  .lab-toolbar h2 { font-size: 17px; }
+  .control-wrap { padding: 18px; }
+  .theory-panel { padding: 20px; }
+  .q-item { padding: 18px; }
+  .dashboard-hero h2 { font-size: 24px; }
+  .exp-icon { font-size: 40px; }
+  .timeline { padding: 20px; }
+  .timeline-list { padding-left: 30px; }
+  .timeline-item::before { left: -26px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bubbles" id="bubbles-bg"></div>
+  <div class="molecule m1"></div>
+  <div class="molecule m2"></div>
+  <div class="molecule m3"></div>
+  <div class="molecule m4"></div>
+  <div class="header-inner">
+    <div class="school-name">🏫 TRƯỜNG THCS TÂN AN HỘI</div>
+    <h1>🧪 PHÒNG THÍ NGHIỆM ẢO KHTN 7</h1>
+    <p class="tagline">8 Thí nghiệm tương tác — Khám phá Khoa học Tự nhiên 7</p>
+    <div class="teacher-tag">
+      <span>👨‍🏫</span>
+      <span>Sản phẩm của GV: Trần Phương Đông</span>
+    </div>
+  </div>
+</header>
+
+<nav class="lab-nav">
+  <button class="nav-btn active" data-target="dashboard" onclick="goTo('dashboard', this)">🏠 Trang chủ</button>
+  <button class="nav-btn" data-target="exp1" onclick="goTo('exp1', this)">💧 Bay hơi</button>
+  <button class="nav-btn" data-target="exp2" onclick="goTo('exp2', this)">❄️ Nóng chảy</button>
+  <button class="nav-btn" data-target="exp3" onclick="goTo('exp3', this)">⚗️ Phản ứng</button>
+  <button class="nav-btn" data-target="exp4" onclick="goTo('exp4', this)">🔊 Sóng âm</button>
+  <button class="nav-btn" data-target="exp5" onclick="goTo('exp5', this)">💡 Phản xạ</button>
+  <button class="nav-btn" data-target="exp6" onclick="goTo('exp6', this)">⚡ Nam châm</button>
+  <button class="nav-btn" data-target="exp7" onclick="goTo('exp7', this)">🌿 Quang hợp</button>
+  <button class="nav-btn" data-target="exp8" onclick="goTo('exp8', this)">💨 Hô hấp</button>
+  <button class="nav-btn" data-target="report" onclick="goTo('report', this)">📋 Báo cáo</button>
+  <button class="nav-btn" data-target="theory" onclick="goTo('theory', this)">📚 Lý thuyết</button>
+  <button class="nav-btn" data-target="quiz" onclick="goTo('quiz', this)">📝 Kiểm tra</button>
+</nav>
+
+<main class="lab-main">
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="lab-section active" id="dashboard">
+    <div class="dashboard-hero">
+      <h2>🔬 Chào mừng đến Phòng Thí Nghiệm!</h2>
+      <p>Chọn một thí nghiệm để bắt đầu khám phá khoa học. Mỗi thí nghiệm đều có mô phỏng tương tác, số liệu quan sát và lý thuyết chi tiết.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card" onclick="goTo('exp1', document.querySelector('[data-target=exp1]'))">
+        <div class="exp-icon">💧</div>
+        <h3>Bay hơi - Ngưng tụ</h3>
+        <p>Tìm hiểu quá trình chuyển thể của nước, ảnh hưởng của nhiệt độ, diện tích và gió.</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="exp-card" onclick="goTo('exp2', document.querySelector('[data-target=exp2]'))">
+        <div class="exp-icon">❄️</div>
+        <h3>Nóng chảy - Đông đặc</h3>
+        <p>Khám phá sự chuyển thể của nước khi thay đổi nhiệt độ từ -10°C đến 110°C.</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="exp-card" onclick="goTo('exp3', document.querySelector('[data-target=exp3]'))">
+        <div class="exp-icon">⚗️</div>
+        <h3>Tốc độ phản ứng</h3>
+        <p>Nghiên cứu ảnh hưởng của nhiệt độ, nồng độ và bề mặt tiếp xúc đến tốc độ phản ứng.</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="exp-card" onclick="goTo('exp4', document.querySelector('[data-target=exp4]'))">
+        <div class="exp-icon">🔊</div>
+        <h3>Sóng âm</h3>
+        <p>Khám phá dao động và âm thanh với âm thoa. Nghe thật âm thanh ở các tần số khác nhau!</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="exp-card" onclick="goTo('exp5', document.querySelector('[data-target=exp5]'))">
+        <div class="exp-icon">💡</div>
+        <h3>Phản xạ ánh sáng</h3>
+        <p>Nghiệm lại định luật phản xạ ánh sáng qua gương phẳng bằng tia laser tương tác.</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="exp-card" onclick="goTo('exp6', document.querySelector('[data-target=exp6]'))">
+        <div class="exp-icon">⚡</div>
+        <h3>Nam châm điện</h3>
+        <p>Khám phá từ trường của ống dây có dòng điện, ảnh hưởng của số vòng và dòng điện.</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="exp-card" onclick="goTo('exp7', document.querySelector('[data-target=exp7]'))">
+        <div class="exp-icon">🌿</div>
+        <h3>Quang hợp</h3>
+        <p>Quan sát cây xanh quang hợp, nhả khí O₂ khi có ánh sáng và CO₂.</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="exp-card" onclick="goTo('exp8', document.querySelector('[data-target=exp8]'))">
+        <div class="exp-icon">💨</div>
+        <h3>Hô hấp tế bào</h3>
+        <p>Tìm hiểu quá trình hô hấp: hít O₂, thở CO₂ và giải phóng năng lượng.</p>
+        <span class="btn-enter">Vào thí nghiệm →</span>
+      </div>
+      <div class="exp-card" onclick="goTo('report', document.querySelector('[data-target=report]'))">
+        <div class="exp-icon">📋</div>
+        <h3>Báo cáo thí nghiệm</h3>
+        <p>Xem lại toàn bộ tiến trình thí nghiệm và kết quả học tập của bạn.</p>
+        <span class="btn-enter">Xem báo cáo →</span>
+      </div>
+      <div class="exp-card" onclick="goTo('theory', document.querySelector('[data-target=theory]'))">
+        <div class="exp-icon">📚</div>
+        <h3>Lý thuyết tổng hợp</h3>
+        <p>Tóm tắt toàn bộ kiến thức KHTN 7: Chất, Năng lượng, Sinh vật.</p>
+        <span class="btn-enter">Xem lý thuyết →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXP 1: BAY HƠI ============ -->
+  <section class="lab-section" id="exp1">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>💧 Bay hơi - Ngưng tụ</h2>
+      <span class="exp-tag">Thí nghiệm 1</span>
+    </div>
+    <div class="exp-workspace">
+      <div class="canvas-wrap"><canvas id="canvas1" width="700" height="480"></canvas></div>
+      <div class="control-wrap">
+        <div class="control-title">⚙️ Điều khiển</div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>🌡️ Nhiệt độ</span><span class="ctrl-value" id="v-temp1">25°C</span></label>
+          <input type="range" id="i-temp1" min="20" max="100" value="25">
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>📐 Diện tích</span><span class="ctrl-value" id="v-area1">Vừa</span></label>
+          <input type="range" id="i-area1" min="1" max="3" step="1" value="2">
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>💨 Gió</span><span class="ctrl-value" id="v-wind1">Không</span></label>
+          <input type="range" id="i-wind1" min="0" max="3" step="1" value="0">
+        </div>
+        <div class="ctrl-buttons">
+          <button class="btn-start" onclick="startExp1()">▶️ Bắt đầu</button>
+          <button class="btn-reset" onclick="resetExp1()">🔄 Đặt lại</button>
+        </div>
+        <div class="data-panel">
+          <div class="data-title">📊 Số liệu</div>
+          <div class="data-row"><span>⏱️ Thời gian</span><b id="d-time1">0.0 s</b></div>
+          <div class="data-row"><span>💧 Nước còn</span><b id="d-water1">100%</b></div>
+          <div class="data-row"><span>⚡ Tốc độ</span><b id="d-rate1">Chậm</b></div>
+          <div class="data-row"><span>🌫️ Hơi nước</span><b id="d-steam1">0</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-panel">
+      <div class="theory-title">📖 Lý thuyết</div>
+      <div class="theory-content">
+        <p><b>Bay hơi</b> là quá trình chuyển từ thể <b>lỏng</b> sang thể <b>khí</b>, xảy ra ở bề mặt chất lỏng.</p>
+        <p><b>Tốc độ bay hơi phụ thuộc:</b></p>
+        <ul>
+          <li>🌡️ Nhiệt độ càng cao → bay hơi càng nhanh</li>
+          <li>📐 Diện tích mặt thoáng càng lớn → bay hơi càng nhanh</li>
+          <li>💨 Gió càng mạnh → bay hơi càng nhanh</li>
+        </ul>
+        <div class="conclusion">
+          <b>💡 Kết luận:</b> Nhiệt độ <span id="c-temp1">25°C</span>, diện tích <span id="c-area1">vừa</span>, gió <span id="c-wind1">không</span> → bay hơi <span id="c-rate1">chậm</span>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXP 2: NÓNG CHẢY ============ -->
+  <section class="lab-section" id="exp2">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>❄️ Nóng chảy - Đông đặc</h2>
+      <span class="exp-tag">Thí nghiệm 2</span>
+    </div>
+    <div class="exp-workspace">
+      <div class="canvas-wrap"><canvas id="canvas2" width="700" height="480"></canvas></div>
+      <div class="control-wrap">
+        <div class="control-title">⚙️ Điều khiển nhiệt độ</div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>🌡️ Nhiệt độ</span><span class="ctrl-value" id="v-temp2">0°C</span></label>
+          <input type="range" id="i-temp2" min="-10" max="110" value="0">
+        </div>
+        <div class="ctrl-buttons">
+          <button class="btn-reset" onclick="resetExp2()">🔄 Đặt lại -10°C</button>
+        </div>
+        <div class="data-panel" style="margin-top:20px;">
+          <div class="data-title">📊 Số liệu</div>
+          <div class="data-row"><span>🧊 Trạng thái</span><b id="d-state2">Rắn</b></div>
+          <div class="data-row"><span>❄️ Nước đá</span><b id="d-ice2">100%</b></div>
+          <div class="data-row"><span>💧 Nước lỏng</span><b id="d-liq2">0%</b></div>
+          <div class="data-row"><span>🌫️ Hơi nước</span><b id="d-gas2">0%</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-panel">
+      <div class="theory-title">📖 Lý thuyết</div>
+      <div class="theory-content">
+        <p><b>Nóng chảy:</b> Rắn → Lỏng (nước đá nóng chảy ở <b>0°C</b>)</p>
+        <p><b>Đông đặc:</b> Lỏng → Rắn (nước đông đặc ở <b>0°C</b>)</p>
+        <p><b>Sôi:</b> Lỏng → Khí (nước sôi ở <b>100°C</b>)</p>
+        <p>Trong suốt quá trình nóng chảy/đông đặc, nhiệt độ <b>không đổi</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXP 3: PHẢN ỨNG ============ -->
+  <section class="lab-section" id="exp3">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>⚗️ Tốc độ phản ứng</h2>
+      <span class="exp-tag">Thí nghiệm 3</span>
+    </div>
+    <div class="exp-workspace">
+      <div class="canvas-wrap"><canvas id="canvas3" width="700" height="480"></canvas></div>
+      <div class="control-wrap">
+        <div class="control-title">⚙️ Điều khiển</div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>🌡️ Nhiệt độ</span><span class="ctrl-value" id="v-temp3">25°C</span></label>
+          <input type="range" id="i-temp3" min="10" max="80" value="25">
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>📐 Kích thước</span><span class="ctrl-value" id="v-size3">Nguyên</span></label>
+          <input type="range" id="i-size3" min="1" max="3" step="1" value="1">
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>🧪 Nồng độ</span><span class="ctrl-value" id="v-conc3">Loãng</span></label>
+          <input type="range" id="i-conc3" min="1" max="3" step="1" value="1">
+        </div>
+        <div class="ctrl-buttons">
+          <button class="btn-start" onclick="startExp3()">▶️ Thả viên sủi</button>
+          <button class="btn-reset" onclick="resetExp3()">🔄 Đặt lại</button>
+        </div>
+        <div class="data-panel">
+          <div class="data-title">📊 Số liệu</div>
+          <div class="data-row"><span>⏱️ Thời gian</span><b id="d-time3">0.0 s</b></div>
+          <div class="data-row"><span>💨 Bọt khí</span><b id="d-bubbles3">0</b></div>
+          <div class="data-row"><span>⚡ Tốc độ</span><b id="d-rate3">Chưa bắt đầu</b></div>
+          <div class="data-row"><span>🧪 Viên sủi</span><b id="d-tablet3">100%</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-panel">
+      <div class="theory-title">📖 Lý thuyết</div>
+      <div class="theory-content">
+        <p><b>Tốc độ phản ứng</b> phụ thuộc vào:</p>
+        <ul>
+          <li>🌡️ <b>Nhiệt độ:</b> Tăng → phản ứng nhanh hơn</li>
+          <li>📐 <b>Diện tích bề mặt:</b> Nghiền nhỏ → nhanh hơn</li>
+          <li>🧪 <b>Nồng độ:</b> Tăng → nhanh hơn</li>
+          <li>⚡ <b>Chất xúc tác:</b> Làm tăng tốc độ</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXP 4: SÓNG ÂM ============ -->
+  <section class="lab-section" id="exp4">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>🔊 Sóng âm</h2>
+      <span class="exp-tag">Thí nghiệm 4</span>
+    </div>
+    <div class="exp-workspace">
+      <div class="canvas-wrap"><canvas id="canvas4" width="700" height="480"></canvas></div>
+      <div class="control-wrap">
+        <div class="control-title">⚙️ Điều khiển</div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>🎵 Tần số</span><span class="ctrl-value" id="v-freq4">440 Hz</span></label>
+          <input type="range" id="i-freq4" min="100" max="1200" value="440">
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>🔊 Biên độ</span><span class="ctrl-value" id="v-amp4">50%</span></label>
+          <input type="range" id="i-amp4" min="5" max="100" value="50">
+        </div>
+        <div class="ctrl-buttons">
+          <button class="btn-start" onclick="startExp4()">🔊 Phát</button>
+          <button class="btn-reset" onclick="stopExp4()">⏹️ Dừng</button>
+        </div>
+        <div class="data-panel">
+          <div class="data-title">📊 Đặc trưng</div>
+          <div class="data-row"><span>🎵 Tần số</span><b id="d-freq4">440 Hz</b></div>
+          <div class="data-row"><span>🎼 Cao độ</span><b id="d-pitch4">Trung bình</b></div>
+          <div class="data-row"><span>📢 Độ to</span><b id="d-loud4">Vừa</b></div>
+          <div class="data-row"><span>⚠️ Trạng thái</span><b id="d-status4">Chưa phát</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-panel">
+      <div class="theory-title">📖 Lý thuyết</div>
+      <div class="theory-content">
+        <p><b>Sóng âm</b> là dao động lan truyền trong môi trường vật chất.</p>
+        <ul>
+          <li>🎼 <b>Độ cao</b> phụ thuộc <b>tần số</b></li>
+          <li>📢 <b>Độ to</b> phụ thuộc <b>biên độ</b></li>
+          <li>🎨 <b>Âm sắc</b> phụ thuộc dạng sóng</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXP 5: PHẢN XẠ ============ -->
+  <section class="lab-section" id="exp5">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>💡 Phản xạ ánh sáng</h2>
+      <span class="exp-tag">Thí nghiệm 5</span>
+    </div>
+    <div class="exp-workspace">
+      <div class="canvas-wrap"><canvas id="canvas5" width="700" height="480"></canvas></div>
+      <div class="control-wrap">
+        <div class="control-title">⚙️ Điều khiển</div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>📐 Góc tới</span><span class="ctrl-value" id="v-angle5">45°</span></label>
+          <input type="range" id="i-angle5" min="0" max="85" value="45">
+        </div>
+        <div class="ctrl-buttons" style="flex-wrap:wrap;">
+          <button class="btn-start" onclick="setAngle5(0)" style="flex:1;padding:8px;font-size:12px;min-width:60px;">0°</button>
+          <button class="btn-start" onclick="setAngle5(30)" style="flex:1;padding:8px;font-size:12px;min-width:60px;">30°</button>
+          <button class="btn-start" onclick="setAngle5(45)" style="flex:1;padding:8px;font-size:12px;min-width:60px;">45°</button>
+          <button class="btn-start" onclick="setAngle5(60)" style="flex:1;padding:8px;font-size:12px;min-width:60px;">60°</button>
+        </div>
+        <div class="data-panel" style="margin-top:20px;">
+          <div class="data-title">📊 Kết quả</div>
+          <div class="data-row"><span>📐 Góc tới (i)</span><b id="d-i5">45°</b></div>
+          <div class="data-row"><span>📐 Góc phản xạ (i')</span><b id="d-r5">45°</b></div>
+          <div class="data-row"><span>⚖️ So sánh</span><b id="d-cmp5">i = i' ✓</b></div>
+          <div class="data-row"><span>📏 Góc tia tới-px</span><b id="d-sum5">90°</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-panel">
+      <div class="theory-title">📖 Lý thuyết</div>
+      <div class="theory-content">
+        <p><b>Định luật phản xạ ánh sáng:</b></p>
+        <ul>
+          <li>Tia phản xạ nằm trong mặt phẳng tới</li>
+          <li><b>Góc phản xạ = góc tới (i' = i)</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXP 6: NAM CHÂM ĐIỆN ============ -->
+  <section class="lab-section" id="exp6">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>⚡ Nam châm điện</h2>
+      <span class="exp-tag">Thí nghiệm 6</span>
+    </div>
+    <div class="exp-workspace">
+      <div class="canvas-wrap"><canvas id="canvas6" width="700" height="480"></canvas></div>
+      <div class="control-wrap">
+        <div class="control-title">⚙️ Điều khiển</div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>⚡ Dòng điện</span><span class="ctrl-value" id="v-amp6">0.5 A</span></label>
+          <input type="range" id="i-amp6" min="0" max="20" step="1" value="5">
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>🔢 Số vòng dây</span><span class="ctrl-value" id="v-turns6">10</span></label>
+          <input type="range" id="i-turns6" min="5" max="50" step="5" value="10">
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>🔘 Công tắc</span><span class="ctrl-value" id="v-sw6">Tắt</span></label>
+          <input type="range" id="i-sw6" min="0" max="1" step="1" value="0">
+        </div>
+        <div class="ctrl-buttons">
+          <button class="btn-start" onclick="resetExp6()">🔄 Đặt lại</button>
+        </div>
+        <div class="data-panel">
+          <div class="data-title">📊 Số liệu</div>
+          <div class="data-row"><span>⚡ Dòng điện</span><b id="d-amp6">0.5 A</b></div>
+          <div class="data-row"><span>🔢 Số vòng</span><b id="d-turns6">10</b></div>
+          <div class="data-row"><span>🧲 Từ trường</span><b id="d-field6">0</b></div>
+          <div class="data-row"><span>📎 Kẹp giấy hút</span><b id="d-clips6">0</b></div>
+          <div class="data-row"><span>💪 Lực hút</span><b id="d-force6">Không có</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-panel">
+      <div class="theory-title">📖 Lý thuyết</div>
+      <div class="theory-content">
+        <p><b>Nam châm điện</b> gồm một ống dây dẫn có lõi sắt non, khi có dòng điện chạy qua sẽ trở thành nam châm.</p>
+        <p><b>Từ trường của nam châm điện phụ thuộc:</b></p>
+        <ul>
+          <li>⚡ <b>Cường độ dòng điện:</b> Càng lớn → từ trường càng mạnh</li>
+          <li>🔢 <b>Số vòng dây:</b> Càng nhiều → từ trường càng mạnh</li>
+          <li>⚙️ <b>Lõi sắt:</b> Có lõi sắt → từ trường mạnh hơn nhiều</li>
+        </ul>
+        <p><b>Ứng dụng:</b> Cần cẩu điện, chuông điện, rơle, máy khoan...</p>
+        <div class="conclusion">
+          <b>💡 Kết luận:</b> Tăng dòng điện và tăng số vòng dây → lực hút của nam châm điện càng mạnh (hút được nhiều kẹp giấy hơn).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXP 7: QUANG HỢP ============ -->
+  <section class="lab-section" id="exp7">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>🌿 Quang hợp ở cây xanh</h2>
+      <span class="exp-tag">Thí nghiệm 7</span>
+    </div>
+    <div class="exp-workspace">
+      <div class="canvas-wrap"><canvas id="canvas7" width="700" height="480"></canvas></div>
+      <div class="control-wrap">
+        <div class="control-title">⚙️ Điều khiển</div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>☀️ Cường độ ánh sáng</span><span class="ctrl-value" id="v-light7">50%</span></label>
+          <input type="range" id="i-light7" min="0" max="100" value="50">
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>💨 Lượng CO₂</span><span class="ctrl-value" id="v-co27">Vừa</span></label>
+          <input type="range" id="i-co27" min="0" max="2" step="1" value="1">
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>💧 Nước tưới</span><span class="ctrl-value" id="v-water7">Vừa</span></label>
+          <input type="range" id="i-water7" min="0" max="2" step="1" value="1">
+        </div>
+        <div class="ctrl-buttons">
+          <button class="btn-start" onclick="startExp7()">▶️ Bắt đầu quang hợp</button>
+          <button class="btn-reset" onclick="resetExp7()">🔄 Đặt lại</button>
+        </div>
+        <div class="data-panel">
+          <div class="data-title">📊 Số liệu</div>
+          <div class="data-row"><span>⏱️ Thời gian</span><b id="d-time7">0.0 s</b></div>
+          <div class="data-row"><span>🫧 Bọt O₂</span><b id="d-o27">0</b></div>
+          <div class="data-row"><span>⚡ Tốc độ quang hợp</span><b id="d-rate7">Chưa bắt đầu</b></div>
+          <div class="data-row"><span>🍬 Glucose</span><b id="d-glu7">0</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-panel">
+      <div class="theory-title">📖 Lý thuyết</div>
+      <div class="theory-content">
+        <p><b>Quang hợp</b> là quá trình cây xanh sử dụng ánh sáng mặt trời để tổng hợp chất hữu cơ từ CO₂ và H₂O, đồng thời nhả khí O₂.</p>
+        <p><b>Phương trình:</b></p>
+        <div style="background:rgba(0,212,170,0.1);padding:15px;border-radius:10px;font-family:'Courier New',monospace;text-align:center;font-weight:700;color:var(--teal);margin:15px 0;">
+          6CO₂ + 6H₂O ---ánh sáng/diệp lục---> C₆H₁₂O₆ + 6O₂
+        </div>
+        <p><b>Yếu tố ảnh hưởng:</b></p>
+        <ul>
+          <li>☀️ Ánh sáng: Càng mạnh → quang hợp càng nhanh</li>
+          <li>💨 CO₂: Càng nhiều → quang hợp càng nhanh</li>
+          <li>💧 Nước: Cần đủ nước cho cây</li>
+        </ul>
+        <div class="conclusion">
+          <b>💡 Kết luận:</b> Khi có đủ ánh sáng, CO₂ và nước, cây quang hợp mạnh → nhả nhiều O₂ và tạo nhiều glucose.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXP 8: HÔ HẤP ============ -->
+  <section class="lab-section" id="exp8">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>💨 Hô hấp tế bào</h2>
+      <span class="exp-tag">Thí nghiệm 8</span>
+    </div>
+    <div class="exp-workspace">
+      <div class="canvas-wrap"><canvas id="canvas8" width="700" height="480"></canvas></div>
+      <div class="control-wrap">
+        <div class="control-title">⚙️ Điều khiển</div>
+        <div class="ctrl-group">
+          <label class="ctrl-label"><span>🏃 Mức vận động</span><span class="ctrl-value" id="v-act8">Nghỉ</span></label>
+          <input type="range" id="i-act8" min="0" max="3" step="1" value="0">
+        </div>
+        <div class="ctrl-buttons">
+          <button class="btn-start" onclick="startExp8()">▶️ Bắt đầu</button>
+          <button class="btn-reset" onclick="resetExp8()">🔄 Đặt lại</button>
+        </div>
+        <div class="data-panel">
+          <div class="data-title">📊 Số liệu</div>
+          <div class="data-row"><span>⏱️ Thời gian</span><b id="d-time8">0.0 s</b></div>
+          <div class="data-row"><span>❤️ Nhịp tim</span><b id="d-heart8">75</b></div>
+          <div class="data-row"><span>🫁 Nhịp thở</span><b id="d-breath8">16</b></div>
+          <div class="data-row"><span>💨 CO₂ thải</span><b id="d-co28">0</b></div>
+          <div class="data-row"><span>⚡ Năng lượng</span><b id="d-energy8">0</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="theory-panel">
+      <div class="theory-title">📖 Lý thuyết</div>
+      <div class="theory-content">
+        <p><b>Hô hấp tế bào</b> là quá trình phân giải chất hữu cơ (glucose) để tạo năng lượng, thải CO₂ và H₂O.</p>
+        <p><b>Phương trình:</b></p>
+        <div style="background:rgba(0,212,170,0.1);padding:15px;border-radius:10px;font-family:'Courier New',monospace;text-align:center;font-weight:700;color:var(--teal);margin:15px 0;">
+          C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Năng lượng (ATP)
+        </div>
+        <p><b>Đặc điểm:</b></p>
+        <ul>
+          <li>Xảy ra ở ti thể của mọi tế bào sống</li>
+          <li>Diễn ra cả ngày lẫn đêm</li>
+          <li>Vận động mạnh → hô hấp tăng → tim đập nhanh, thở mạnh</li>
+        </ul>
+        <div class="conclusion">
+          <b>💡 Kết luận:</b> Khi vận động mạnh, cơ thể cần nhiều năng lượng hơn → nhịp tim và nhịp thở tăng → thải nhiều CO₂ hơn.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section class="lab-section" id="report">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>📋 Báo cáo thí nghiệm</h2>
+      <span class="exp-tag">Tổng kết</span>
+    </div>
+    <div class="report-summary">
+      <div class="report-stat">
+        <div class="num" id="report-exp">0</div>
+        <div class="lbl">Thí nghiệm đã làm</div>
+      </div>
+      <div class="report-stat">
+        <div class="num" id="report-quiz">0</div>
+        <div class="lbl">Câu đúng</div>
+      </div>
+      <div class="report-stat">
+        <div class="num" id="report-percent">0%</div>
+        <div class="lbl">Hoàn thành</div>
+      </div>
+      <div class="report-stat">
+        <div class="num" id="report-badge">🌱</div>
+        <div class="lbl">Danh hiệu</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <h3>📅 Tiến trình học tập</h3>
+      <div class="timeline-list" id="timeline-list"></div>
+    </div>
+    <div style="text-align:center;margin-top:20px;">
+      <button class="btn-reset" onclick="resetReport()" style="padding:12px 30px;display:inline-flex;">🗑️ Xóa tiến trình</button>
+    </div>
+  </section>
+
+  <!-- ============ THEORY ============ -->
+  <section class="lab-section" id="theory">
+    <div class="lab-toolbar">
+      <button class="back-btn" onclick="goHome()">← Trang chủ</button>
+      <h2>📚 Lý thuyết tổng hợp KHTN 7</h2>
+      <span class="exp-tag">Tóm tắt</span>
+    </div>
+    <div class="theory-grid">
+      <div class="theory-block">
+        <h3>💧 Chủ đề 1: Chất và Sự biến đổi</h3>
+        <ul>
+          <li><b>Bay hơi:</b> Lỏng → Khí (ở bề mặt, mọi nhiệt độ)</li>
+          <li><b>Ngưng tụ:</b> Khí → Lỏng</li>
+          <li><b>Nóng chảy:</b> Rắn → Lỏng (nước đá: 0°C)</li>
+          <li><b>Đông đặc:</b> Lỏng → Rắn (nước: 0°C)</li>
+          <li><b>Sôi:</b> Lỏng → Khí (nước: 100°C)</li>
+        </ul>
+        <div class="formula-box">Tốc độ bay hơi ↑ khi: nhiệt độ ↑, diện tích ↑, gió ↑</div>
+      </div>
+      <div class="theory-block">
+        <h3>⚗️ Chủ đề 2: Phản ứng hóa học</h3>
+        <ul>
+          <li><b>Biến đổi vật lý:</b> Không sinh chất mới</li>
+          <li><b>Biến đổi hóa học:</b> Sinh chất mới</li>
+          <li><b>Tốc độ phản ứng</b> phụ thuộc: nhiệt độ, nồng độ, diện tích bề mặt, chất xúc tác</li>
+          <li><b>Định luật BTKL:</b> m(chất tham gia) = m(chất sản phẩm)</li>
+        </ul>
+      </div>
+      <div class="theory-block">
+        <h3>🔊 Chủ đề 3: Âm thanh</h3>
+        <ul>
+          <li><b>Nguồn âm:</b> Vật dao động</li>
+          <li><b>Độ cao</b> phụ thuộc <b>tần số</b></li>
+          <li><b>Độ to</b> phụ thuộc <b>biên độ</b></li>
+          <li><b>Âm sắc</b> phụ thuộc dạng sóng</li>
+          <li>Âm truyền được trong rắn, lỏng, khí — không truyền trong chân không</li>
+          <li>Tai người nghe: 20 Hz – 20 000 Hz</li>
+        </ul>
+      </div>
+      <div class="theory-block">
+        <h3>💡 Chủ đề 4: Ánh sáng</h3>
+        <ul>
+          <li><b>Định luật phản xạ:</b> i' = i</li>
+          <li>Tia tới, tia phản xạ, pháp tuyến cùng nằm trong mặt phẳng tới</li>
+          <li><b>Gương phẳng:</b> Ảnh ảo, bằng vật, đối xứng qua gương</li>
+          <li><b>Gương cầu lõm:</b> Ảnh ảo lớn hơn vật (khi gần)</li>
+          <li><b>Gương cầu lồi:</b> Ảnh ảo nhỏ hơn vật, nhìn rộng</li>
+        </ul>
+      </div>
+      <div class="theory-block">
+        <h3>⚡ Chủ đề 5: Điện từ</h3>
+        <ul>
+          <li><b>Nam châm:</b> Có 2 cực (N, S), cùng cực đẩy, khác cực hút</li>
+          <li><b>Nam châm điện:</b> Ống dây + lõi sắt + dòng điện</li>
+          <li>Từ trường mạnh hơn khi: dòng điện ↑, số vòng ↑, có lõi sắt</li>
+          <li><b>Ứng dụng:</b> Cần cẩu, chuông điện, rơle, máy khoan</li>
+        </ul>
+      </div>
+      <div class="theory-block">
+        <h3>🌿 Chủ đề 6: Sinh vật</h3>
+        <ul>
+          <li><b>Quang hợp:</b> Cây xanh + ánh sáng + CO₂ + H₂O → Glucose + O₂</li>
+          <li><b>Hô hấp:</b> Glucose + O₂ → CO₂ + H₂O + Năng lượng</li>
+          <li><b>Mối quan hệ:</b> Sản phẩm của quá trình này là nguyên liệu của quá trình kia</li>
+          <li><b>Trao đổi chất:</b> Lấy chất dinh dưỡng, thải chất thải</li>
+        </ul>
+        <div class="formula-box">Quang hợp ⇄ Hô hấp (ngược chiều nhau)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="lab-section" id="quiz">
+    <div class="quiz-intro">
+      <h2>📝 Kiểm tra kiến thức</h2>
+      <p style="color: var(--text-dim);">30 câu hỏi tổng hợp toàn bộ KHTN 7</p>
+    </div>
+    <div class="quiz-score">
+      <div class="quiz-score-item"><div class="num" id="quiz-correct">0</div><div class="lbl">✅ Đúng</div></div>
+      <div class="quiz-score-item"><div class="num" id="quiz-wrong">0</div><div class="lbl">❌ Sai</div></div>
+      <div class="quiz-score-item"><div class="num" id="quiz-total">30</div><div class="lbl">📋 Tổng</div></div>
+      <div class="quiz-score-item"><div class="num" id="quiz-percent">0%</div><div class="lbl">📊 Hoàn thành</div></div>
+    </div>
+    <div class="quiz-container" id="quiz-container"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>🧪 Phòng Thí Nghiệm Ảo KHTN 7 — 8 thí nghiệm tương tác</p>
+  <p class="footer-teacher">Sản phẩm của GV: Trần Phương Đông — Trường THCS Tân An Hội</p>
+</footer>
+
+<script>
+// ========== TRACKING ==========
+let progress = {
+  experiments: new Set(),
+  quizCorrect: 0,
+  quizTotal: 30,
+  quizAnswered: 0
+};
+
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem('khtn7_lab_progress');
+    if (saved) {
+      const p = JSON.parse(saved);
+      progress.experiments = new Set(p.experiments || []);
+      progress.quizCorrect = p.quizCorrect || 0;
+      progress.quizAnswered = p.quizAnswered || 0;
+    }
+  } catch(e) {}
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem('khtn7_lab_progress', JSON.stringify({
+      experiments: [...progress.experiments],
+      quizCorrect: progress.quizCorrect,
+      quizAnswered: progress.quizAnswered
+    }));
+  } catch(e) {}
+}
+
+function markExperiment(id) {
+  progress.experiments.add(id);
+  saveProgress();
+}
+
+// ========== NAVIGATION ==========
+let currentSection = 'dashboard';
+
+function goTo(id, btn) {
+  currentSection = id;
+  document.querySelectorAll('.lab-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    const t = document.querySelector(`[data-target="${id}"]`);
+    if (t) t.classList.add('active');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  
+  if (id === 'exp1') initExp1();
+  else if (id === 'exp2') initExp2();
+  else if (id === 'exp3') initExp3();
+  else if (id === 'exp4') initExp4();
+  else if (id === 'exp5') initExp5();
+  else if (id === 'exp6') initExp6();
+  else if (id === 'exp7') initExp7();
+  else if (id === 'exp8') initExp8();
+  else if (id === 'report') renderReport();
+  else if (id === 'quiz') renderQuiz();
+  
+  if (id.startsWith('exp')) markExperiment(id);
+}
+
+function goHome() {
+  goTo('dashboard', document.querySelector('[data-target=dashboard]'));
+}
+
+function createHeaderBubbles() {
+  const c = document.getElementById('bubbles-bg');
+  for (let i = 0; i < 15; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const s = 10 + Math.random() * 25;
+    b.style.width = s + 'px';
+    b.style.height = s + 'px';
+    b.style.left = Math.random() * 100 + '%';
+    b.style.bottom = '-50px';
+    b.style.animationDuration = (6 + Math.random() * 6) + 's';
+    b.style.animationDelay = (Math.random() * 8) + 's';
+    c.appendChild(b);
+  }
+}
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function rand(min, max) { return Math.random() * (max - min) + min; }
+
+// ========== EXP 1: BAY HƠI ==========
+let exp1 = { active: false, running: false, time: 0, waterLevel: 100, steamParticles: [], waterMolecules: [], lastTime: 0 };
+
+function initExp1() {
+  const canvas = document.getElementById('canvas1');
+  if (!exp1.waterMolecules.length) {
+    for (let i = 0; i < 40; i++) {
+      exp1.waterMolecules.push({
+        x: rand(350 - 80, 350 + 80), y: rand(480 - 130, 480 - 40),
+        vx: rand(-0.5, 0.5), vy: rand(-0.5, 0.5)
+      });
+    }
+  }
+  if (!exp1.active) {
+    exp1.active = true;
+    exp1.lastTime = performance.now();
+    animateExp1();
+  }
+  drawExp1();
+}
+
+function startExp1() { exp1.running = true; if (!exp1.active) initExp1(); }
+function resetExp1() { exp1.running = false; exp1.time = 0; exp1.waterLevel = 100; exp1.steamParticles = []; updateExp1Data(); drawExp1(); }
+
+function getRate1() {
+  const temp = +document.getElementById('i-temp1').value;
+  const area = +document.getElementById('i-area1').value;
+  const wind = +document.getElementById('i-wind1').value;
+  return ((temp - 20) / 80) * 0.7 + ((area - 1) / 2) * 0.2 + (wind / 3) * 0.3;
+}
+
+function animateExp1() {
+  if (!exp1.active) return;
+  const now = performance.now();
+  const dt = Math.min((now - exp1.lastTime) / 1000, 0.1);
+  exp1.lastTime = now;
+  if (exp1.running) {
+    exp1.time += dt;
+    const rate = getRate1();
+    exp1.waterLevel = Math.max(0, exp1.waterLevel - rate * 3 * dt);
+    if (Math.random() < rate * 0.8) {
+      exp1.steamParticles.push({
+        x: 350 + rand(-60, 60) * (1 + (+document.getElementById('i-area1').value - 2) * 0.3),
+        y: 480 - 130, vx: rand(-0.5, 0.5) + (+document.getElementById('i-wind1').value) * 0.8,
+        vy: rand(-2, -0.5), life: 1, size: rand(3, 8)
+      });
+    }
+    if (exp1.waterLevel <= 0) exp1.running = false;
+  }
+  exp1.steamParticles.forEach(p => { p.x += p.vx; p.y += p.vy; p.life -= 0.005; p.size += 0.05; });
+  exp1.steamParticles = exp1.steamParticles.filter(p => p.life > 0 && p.y > -20);
+  exp1.waterMolecules.forEach(m => {
+    m.x += m.vx; m.y += m.vy;
+    if (m.x < 350 - 75 || m.x > 350 + 75) m.vx *= -1;
+    if (m.y < 480 - 130 || m.y > 480 - 40) m.vy *= -1;
+  });
+  updateExp1Data(); drawExp1();
+  requestAnimationFrame(animateExp1);
+}
+
+function updateExp1Data() {
+  document.getElementById('d-time1').textContent = exp1.time.toFixed(1) + ' s';
+  document.getElementById('d-water1').textContent = Math.round(exp1.waterLevel) + '%';
+  document.getElementById('d-steam1').textContent = exp1.steamParticles.length;
+  const rate = getRate1();
+  const txt = rate < 0.2 ? 'Rất chậm' : rate < 0.4 ? 'Chậm' : rate < 0.6 ? 'Trung bình' : rate < 0.8 ? 'Nhanh' : 'Rất nhanh';
+  document.getElementById('d-rate1').textContent = txt;
+  document.getElementById('v-temp1').textContent = document.getElementById('i-temp1').value + '°C';
+  const a = document.getElementById('i-area1').value;
+  document.getElementById('v-area1').textContent = a == 1 ? 'Nhỏ' : a == 2 ? 'Vừa' : 'Lớn';
+  const w = document.getElementById('i-wind1').value;
+  document.getElementById('v-wind1').textContent = w == 0 ? 'Không' : w == 1 ? 'Nhẹ' : w == 2 ? 'Vừa' : 'Mạnh';
+  document.getElementById('c-temp1').textContent = document.getElementById('i-temp1').value + '°C';
+  document.getElementById('c-area1').textContent = a == 1 ? 'nhỏ' : a == 2 ? 'vừa' : 'lớn';
+  document.getElementById('c-wind1').textContent = w == 0 ? 'không' : w == 1 ? 'nhẹ' : w == 2 ? 'vừa' : 'mạnh';
+  document.getElementById('c-rate1').textContent = txt.toLowerCase();
+}
+
+function drawExp1() {
+  const c = document.getElementById('canvas1');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0a1929'); bg.addColorStop(1, '#142b47');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(0, 212, 170, 0.05)'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  const tg = ctx.createLinearGradient(0, H - 60, 0, H);
+  tg.addColorStop(0, '#2a3f5f'); tg.addColorStop(1, '#1a2b45');
+  ctx.fillStyle = tg; ctx.fillRect(0, H - 60, W, 60);
+  const bX = 260, bY = 250, bW = 180, bH = 180;
+  ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.fillRect(bX, bY, bW, bH);
+  const waterTop = bY + 30 + (bH - 30) * (1 - exp1.waterLevel / 100);
+  const wh = bH - (waterTop - bY);
+  if (wh > 0) {
+    const wg = ctx.createLinearGradient(0, waterTop, 0, bY + bH);
+    wg.addColorStop(0, 'rgba(0,188,212,0.7)'); wg.addColorStop(1, 'rgba(0,100,180,0.9)');
+    ctx.fillStyle = wg; ctx.fillRect(bX + 3, waterTop, bW - 6, wh - 3);
+    ctx.strokeStyle = 'rgba(100,220,255,0.8)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = bX + 3; x < bX + bW - 3; x += 5) {
+      const wy = waterTop + Math.sin((x + exp1.time * 50) * 0.1) * 2;
+      if (x === bX + 3) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
+    }
+    ctx.stroke();
+    exp1.waterMolecules.forEach(m => {
+      if (m.y > waterTop + 10) {
+        ctx.fillStyle = 'rgba(100,220,255,0.6)';
+        ctx.beginPath(); ctx.arc(m.x, m.y, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+  }
+  ctx.strokeStyle = 'rgba(200,230,255,0.5)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(bX, bY); ctx.lineTo(bX, bY + bH);
+  ctx.lineTo(bX + bW, bY + bH); ctx.lineTo(bX + bW, bY); ctx.stroke();
+  ctx.strokeStyle = 'rgba(200,230,255,0.7)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(bX - 5, bY); ctx.lineTo(bX + bW + 5, bY); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(bX + 8, bY + 10, 10, bH - 20);
+  exp1.steamParticles.forEach(p => {
+    ctx.fillStyle = `rgba(200,230,255,${p.life * 0.7})`;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+  });
+  const thX = bX + bW + 40, thY = bY + 20, thW = 20, thH = bH - 40;
+  ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(thX, thY, thW, thH);
+  ctx.strokeStyle = 'rgba(200,230,255,0.5)'; ctx.lineWidth = 2; ctx.strokeRect(thX, thY, thW, thH);
+  ctx.fillStyle = '#ef5350'; ctx.beginPath(); ctx.arc(thX + thW/2, thY + thH + 5, 15, 0, Math.PI * 2); ctx.fill();
+  const temp = +document.getElementById('i-temp1').value;
+  const lh = (thH - 5) * ((temp - 20) / 80);
+  ctx.fillStyle = '#ef5350'; ctx.fillRect(thX + 5, thY + thH - lh, thW - 10, lh);
+  ctx.fillStyle = '#e8eaf6'; ctx.font = 'bold 14px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(temp + '°C', thX + thW/2, thY - 10);
+  ctx.fillStyle = 'rgba(0,212,170,0.8)'; ctx.font = 'bold 16px Segoe UI';
+  ctx.fillText('💧 THÍ NGHIỆM BAY HƠI', W/2, 40);
+  ctx.font = '13px Segoe UI';
+  if (exp1.running) { ctx.fillStyle = '#66bb6a'; ctx.fillText('🟢 ĐANG BAY HƠI', W/2, 65); }
+  else if (exp1.waterLevel <= 0) { ctx.fillStyle = '#ffd54f'; ctx.fillText('✅ NƯỚC ĐÃ BAY HƠI HẾT', W/2, 65); }
+  else { ctx.fillStyle = 'rgba(0,212,170,0.6)'; ctx.fillText('⚪ Nhấn "Bắt đầu"', W/2, 65); }
+}
+
+// ========== EXP 2: NÓNG CHẢY ==========
+let exp2 = { active: false, temp: -10, molecules: [] };
+
+function initExp2() {
+  if (!exp2.active) {
+    exp2.active = true;
+    for (let i = 0; i < 30; i++) {
+      exp2.molecules.push({ x: rand(240, 460), y: rand(280, 400), vx: rand(-1, 1), vy: rand(-1, 1) });
+    }
+    animateExp2();
+  }
+  updateExp2FromInput();
+}
+
+function resetExp2() { document.getElementById('i-temp2').value = -10; updateExp2FromInput(); }
+
+function updateExp2FromInput() {
+  exp2.temp = +document.getElementById('i-temp2').value;
+  document.getElementById('v-temp2').textContent = exp2.temp + '°C';
+  updateExp2Data(); drawExp2();
+}
+
+function updateExp2Data() {
+  const t = exp2.temp;
+  let ice, liq, gas, state;
+  if (t < 0) { ice = 100; liq = 0; gas = 0; state = 'Rắn'; }
+  else if (t === 0) { ice = 50; liq = 50; gas = 0; state = 'Đang nóng chảy'; }
+  else if (t < 100) { ice = 0; liq = 100; gas = 0; state = 'Lỏng'; }
+  else if (t === 100) { ice = 0; liq = 50; gas = 50; state = 'Đang sôi'; }
+  else { ice = 0; liq = 0; gas = 100; state = 'Khí'; }
+  document.getElementById('d-state2').textContent = state;
+  document.getElementById('d-ice2').textContent = ice + '%';
+  document.getElementById('d-liq2').textContent = liq + '%';
+  document.getElementById('d-gas2').textContent = gas + '%';
+}
+
+function animateExp2() {
+  if (!exp2.active) return;
+  const t = exp2.temp;
+  const speed = t < 0 ? 0.3 : t < 100 ? 1.5 : 3;
+  exp2.molecules.forEach(m => {
+    m.vx = rand(-speed, speed); m.vy = rand(-speed, speed);
+    m.x += m.vx; m.y += m.vy;
+    if (t < 0) {
+      const idx = exp2.molecules.indexOf(m);
+      m.x = lerp(m.x, 350 + Math.cos(idx * 0.21) * 80, 0.1);
+      m.y = lerp(m.y, 340 + Math.sin(idx * 0.21) * 60, 0.1);
+    } else {
+      if (m.x < 240 || m.x > 460) m.vx *= -1;
+      if (m.y < 260 || m.y > 400) m.vy *= -1;
+    }
+  });
+  drawExp2();
+  requestAnimationFrame(animateExp2);
+}
+
+function drawExp2() {
+  const c = document.getElementById('canvas2');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0a1929'); bg.addColorStop(1, '#142b47');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(0,212,170,0.05)';
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  const tg = ctx.createLinearGradient(0, H - 60, 0, H);
+  tg.addColorStop(0, '#2a3f5f'); tg.addColorStop(1, '#1a2b45');
+  ctx.fillStyle = tg; ctx.fillRect(0, H - 60, W, 60);
+  const bX = 240, bY = 220, bW = 220, bH = 240;
+  ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.fillRect(bX, bY, bW, bH);
+  const t = exp2.temp;
+  if (t < 0) {
+    const ig = ctx.createLinearGradient(bX, bY + 40, bX, bY + bH);
+    ig.addColorStop(0, 'rgba(200,230,255,0.9)'); ig.addColorStop(1, 'rgba(150,200,240,0.9)');
+    ctx.fillStyle = ig;
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) ctx.fillRect(bX + 15 + i * 40, bY + 60 + j * 40, 35, 35);
+    ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1;
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) ctx.strokeRect(bX + 15 + i * 40, bY + 60 + j * 40, 35, 35);
+  } else if (t >= 0 && t < 100) {
+    const wg = ctx.createLinearGradient(0, bY + 40, 0, bY + bH);
+    wg.addColorStop(0, 'rgba(100,200,255,0.7)'); wg.addColorStop(1, 'rgba(50,150,220,0.9)');
+    ctx.fillStyle = wg; ctx.fillRect(bX + 3, bY + 40, bW - 6, bH - 43);
+    ctx.strokeStyle = 'rgba(150,220,255,0.9)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = bX + 3; x < bX + bW - 3; x += 5) {
+      const wy = bY + 40 + Math.sin((x + performance.now() * 0.05) * 0.1) * 3;
+      if (x === bX + 3) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
+    }
+    ctx.stroke();
+  } else {
+    const wg = ctx.createLinearGradient(0, bY + bH - 40, 0, bY + bH);
+    wg.addColorStop(0, 'rgba(200,220,240,0.3)'); wg.addColorStop(1, 'rgba(150,180,220,0.5)');
+    ctx.fillStyle = wg; ctx.fillRect(bX + 3, bY + bH - 40, bW - 6, 37);
+    for (let i = 0; i < 8; i++) {
+      const sx = bX + 30 + i * 25;
+      const sy = bY + 40 - ((performance.now() * 0.05 + i * 20) % 150);
+      ctx.fillStyle = `rgba(230,240,255,${Math.max(0, 0.5 - i * 0.05)})`;
+      ctx.beginPath(); ctx.arc(sx + Math.sin(performance.now() * 0.005 + i) * 10, sy, 8 + i * 2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  exp2.molecules.forEach(m => {
+    ctx.fillStyle = t < 0 ? 'rgba(200,230,255,0.7)' : t < 100 ? 'rgba(100,200,255,0.8)' : 'rgba(230,240,255,0.6)';
+    ctx.beginPath(); ctx.arc(m.x, m.y, 3, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.strokeStyle = 'rgba(200,230,255,0.6)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(bX, bY); ctx.lineTo(bX, bY + bH);
+  ctx.lineTo(bX + bW, bY + bH); ctx.lineTo(bX + bW, bY); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(bX + 8, bY + 10, 10, bH - 20);
+  const thX = 550, thY = 240, thW = 26, thH = 200;
+  ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(thX, thY, thW, thH);
+  ctx.strokeStyle = 'rgba(200,230,255,0.5)'; ctx.lineWidth = 2; ctx.strokeRect(thX, thY, thW, thH);
+  ctx.fillStyle = t < 0 ? '#64b5f6' : t < 100 ? '#ff9800' : '#ef5350';
+  ctx.beginPath(); ctx.arc(thX + thW/2, thY + thH + 10, 18, 0, Math.PI * 2); ctx.fill();
+  const tp = (t + 10) / 120;
+  const lh = (thH - 10) * tp;
+  ctx.fillStyle = t < 0 ? '#64b5f6' : t < 100 ? '#ff9800' : '#ef5350';
+  ctx.fillRect(thX + 6, thY + thH - lh, thW - 12, lh);
+  ctx.fillStyle = '#e8eaf6'; ctx.font = 'bold 16px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(t + '°C', thX + thW/2, thY - 12);
+  let sl = t < 0 ? 'RẮN (Băng)' : t < 100 ? 'LỎNG (Nước)' : 'KHÍ (Hơi)';
+  let sc = t < 0 ? '#64b5f6' : t < 100 ? '#29b6f6' : '#ef5350';
+  ctx.fillStyle = sc; ctx.font = 'bold 20px Segoe UI';
+  ctx.fillText(sl, W/2, 40);
+  ctx.fillStyle = 'rgba(0,212,170,0.8)'; ctx.font = 'bold 16px Segoe UI';
+  ctx.fillText('❄️ NÓNG CHẢY - ĐÔNG ĐẶC', W/2, 70);
+}
+
+// ========== EXP 3: PHẢN ỨNG ==========
+let exp3 = { active: false, running: false, time: 0, tabletSize: 100, bubbles: [], lastTime: 0 };
+
+function initExp3() {
+  if (!exp3.active) { exp3.active = true; exp3.lastTime = performance.now(); animateExp3(); }
+  drawExp3();
+}
+
+function startExp3() {
+  if (exp3.running) return;
+  exp3.running = true; exp3.time = 0; exp3.tabletSize = 100; exp3.bubbles = [];
+}
+
+function resetExp3() {
+  exp3.running = false; exp3.time = 0; exp3.tabletSize = 100; exp3.bubbles = [];
+  updateExp3Data(); drawExp3();
+}
+
+function getRate3() {
+  const t = +document.getElementById('i-temp3').value;
+  const s = +document.getElementById('i-size3').value;
+  const c = +document.getElementById('i-conc3').value;
+  return 0.5 + ((t - 10) / 70) * 1.5 + (4 - s) * 0.5 + c * 0.3;
+}
+
+function animateExp3() {
+  if (!exp3.active) return;
+  const now = performance.now();
+  const dt = Math.min((now - exp3.lastTime) / 1000, 0.1);
+  exp3.lastTime = now;
+  if (exp3.running) {
+    exp3.time += dt;
+    const rate = getRate3();
+    if (Math.random() < rate * 0.5) {
+      exp3.bubbles.push({ x: 350 + rand(-10, 10), y: 380, vy: rand(-3, -1.5), r: rand(2, 6), wobble: rand(0, Math.PI * 2) });
+    }
+    exp3.tabletSize = Math.max(0, exp3.tabletSize - rate * 0.3 * dt);
+    if (exp3.tabletSize <= 0) exp3.running = false;
+  }
+  exp3.bubbles.forEach(b => { b.y += b.vy; b.wobble += 0.1; b.x += Math.sin(b.wobble) * 0.5; });
+  exp3.bubbles = exp3.bubbles.filter(b => b.y > 100);
+  updateExp3Data(); drawExp3();
+  requestAnimationFrame(animateExp3);
+}
+
+function updateExp3Data() {
+  document.getElementById('d-time3').textContent = exp3.time.toFixed(1) + ' s';
+  document.getElementById('d-bubbles3').textContent = exp3.bubbles.length;
+  document.getElementById('d-tablet3').textContent = Math.round(exp3.tabletSize) + '%';
+  const rate = getRate3();
+  let rt = rate < 1 ? 'Chậm' : rate < 2 ? 'Trung bình' : rate < 3 ? 'Nhanh' : 'Rất nhanh';
+  if (!exp3.running && exp3.time === 0) rt = 'Chưa bắt đầu';
+  else if (exp3.tabletSize <= 0) rt = 'Hoàn thành';
+  document.getElementById('d-rate3').textContent = rt;
+  document.getElementById('v-temp3').textContent = document.getElementById('i-temp3').value + '°C';
+  const sv = document.getElementById('i-size3').value;
+  document.getElementById('v-size3').textContent = sv == 1 ? 'Nguyên viên' : sv == 2 ? 'Bẻ đôi' : 'Nghiền nhỏ';
+  const cv = document.getElementById('i-conc3').value;
+  document.getElementById('v-conc3').textContent = cv == 1 ? 'Loãng' : cv == 2 ? 'Vừa' : 'Đậm đặc';
+}
+
+function drawExp3() {
+  const c = document.getElementById('canvas3');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0a1929'); bg.addColorStop(1, '#142b47');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(0,212,170,0.05)';
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  const tg = ctx.createLinearGradient(0, H - 60, 0, H);
+  tg.addColorStop(0, '#2a3f5f'); tg.addColorStop(1, '#1a2b45');
+  ctx.fillStyle = tg; ctx.fillRect(0, H - 60, W, 60);
+  const tX = 320, tY = 100, tW = 60, tH = 320;
+  const cv = +document.getElementById('i-conc3').value;
+  const lt = tY + 60, lb = tY + tH - 30;
+  const lg = ctx.createLinearGradient(0, lt, 0, lb);
+  const alpha = 0.4 + cv * 0.15;
+  lg.addColorStop(0, `rgba(100,180,255,${alpha})`); lg.addColorStop(1, `rgba(50,120,200,${alpha + 0.2})`);
+  ctx.fillStyle = lg; ctx.fillRect(tX + 5, lt, tW - 10, lb - lt);
+  if (exp3.tabletSize > 0) {
+    const sv = +document.getElementById('i-size3').value;
+    const br = 8 * (exp3.tabletSize / 100);
+    const scale = sv == 1 ? 1 : sv == 2 ? 0.7 : 0.4;
+    const r = br * scale;
+    ctx.fillStyle = '#ff9800';
+    if (sv == 1) { ctx.beginPath(); ctx.arc(350, 350, r, 0, Math.PI * 2); ctx.fill(); }
+    else if (sv == 2) {
+      ctx.beginPath(); ctx.arc(340, 350, r, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(360, 345, r, 0, Math.PI * 2); ctx.fill();
+    } else {
+      for (let i = 0; i < 15; i++) {
+        ctx.beginPath(); ctx.arc(340 + (i % 5) * 5, 350 + Math.floor(i / 5) * 5, r * 0.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+  exp3.bubbles.forEach(b => {
+    const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+    g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(1, 'rgba(200,230,255,0.3)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1; ctx.stroke();
+  });
+  ctx.strokeStyle = 'rgba(200,230,255,0.6)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(tX, tY); ctx.lineTo(tX, tY + tH - 20);
+  ctx.arc(tX + tW/2, tY + tH - 20, tW/2, Math.PI, 0, true); ctx.lineTo(tX + tW, tY); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(tX + 8, tY + 10, 8, tH - 40);
+  ctx.fillStyle = 'rgba(0,212,170,0.8)'; ctx.font = 'bold 16px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('⚗️ TỐC ĐỘ PHẢN ỨNG', W/2, 40);
+  ctx.font = '13px Segoe UI';
+  if (exp3.running) { ctx.fillStyle = '#66bb6a'; ctx.fillText('🟢 ĐANG PHẢN ỨNG', W/2, 65); }
+  else if (exp3.tabletSize <= 0) { ctx.fillStyle = '#ffd54f'; ctx.fillText('✅ HOÀN THÀNH', W/2, 65); }
+  else { ctx.fillStyle = 'rgba(0,212,170,0.6)'; ctx.fillText('⚪ Nhấn "Thả viên sủi"', W/2, 65); }
+}
+
+// ========== EXP 4: SÓNG ÂM ==========
+let exp4 = { active: false, running: false, audioCtx: null, osc: null, gain: null, time: 0, lastTime: 0 };
+
+function initExp4() {
+  if (!exp4.active) { exp4.active = true; exp4.lastTime = performance.now(); animateExp4(); }
+  drawExp4();
+}
+
+function startExp4() {
+  if (!exp4.audioCtx) {
+    try { exp4.audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch(e) { alert('Không hỗ trợ Web Audio'); return; }
+  }
+  if (exp4.audioCtx.state === 'suspended') exp4.audioCtx.resume();
+  stopExp4();
+  const f = +document.getElementById('i-freq4').value;
+  const a = +document.getElementById('i-amp4').value / 100;
+  exp4.osc = exp4.audioCtx.createOscillator();
+  exp4.gain = exp4.audioCtx.createGain();
+  exp4.osc.type = 'sine';
+  exp4.osc.frequency.value = f;
+  exp4.gain.gain.value = a * 0.15;
+  exp4.osc.connect(exp4.gain); exp4.gain.connect(exp4.audioCtx.destination);
+  exp4.osc.start();
+  exp4.running = true;
+  document.getElementById('d-status4').textContent = '🔊 Đang phát';
+}
+
+function stopExp4() {
+  if (exp4.osc) { try { exp4.osc.stop(); } catch(e) {} exp4.osc = null; exp4.gain = null; }
+  exp4.running = false;
+  document.getElementById('d-status4').textContent = 'Chưa phát';
+}
+
+function updateExp4FromInput() {
+  const f = +document.getElementById('i-freq4').value;
+  const a = +document.getElementById('i-amp4').value;
+  document.getElementById('v-freq4').textContent = f + ' Hz';
+  document.getElementById('v-amp4').textContent = a + '%';
+  document.getElementById('d-freq4').textContent = f + ' Hz';
+  document.getElementById('d-pitch4').textContent = f < 200 ? 'Trầm' : f < 500 ? 'Trung bình' : f < 800 ? 'Cao' : 'Rất cao';
+  document.getElementById('d-loud4').textContent = a < 30 ? 'Nhỏ' : a < 70 ? 'Vừa' : 'To';
+  if (exp4.osc) {
+    exp4.osc.frequency.setValueAtTime(f, exp4.audioCtx.currentTime);
+    exp4.gain.gain.setValueAtTime(a / 100 * 0.15, exp4.audioCtx.currentTime);
+  }
+}
+
+function animateExp4() {
+  if (!exp4.active) return;
+  const now = performance.now();
+  exp4.time += (now - exp4.lastTime) / 1000;
+  exp4.lastTime = now;
+  drawExp4();
+  requestAnimationFrame(animateExp4);
+}
+
+function drawExp4() {
+  const c = document.getElementById('canvas4');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0a1929'); bg.addColorStop(1, '#142b47');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(0,212,170,0.05)';
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  const f = +document.getElementById('i-freq4').value;
+  const a = +document.getElementById('i-amp4').value / 100;
+  const fx = 200, fy = 200;
+  const va = exp4.running ? a * 8 * Math.sin(exp4.time * (f / 100)) : 0;
+  ctx.strokeStyle = '#b0bec5'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(fx, fy + 80); ctx.lineTo(fx, fy + 180); ctx.stroke();
+  ctx.lineWidth = 14; ctx.strokeStyle = '#cfd8dc';
+  ctx.beginPath(); ctx.moveTo(fx - 30 + va, fy + 80); ctx.lineTo(fx - 30 + va, fy - 30); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(fx + 30 - va, fy + 80); ctx.lineTo(fx + 30 - va, fy - 30); ctx.stroke();
+  ctx.lineWidth = 16;
+  ctx.beginPath(); ctx.moveTo(fx - 30, fy + 80); ctx.lineTo(fx + 30, fy + 80); ctx.stroke();
+  const wy = 380, wh = 60;
+  if (exp4.running) {
+    ctx.strokeStyle = '#00d4aa'; ctx.lineWidth = 3;
+    ctx.shadowColor = '#00d4aa'; ctx.shadowBlur = 15;
+    ctx.beginPath();
+    const cycles = f / 100;
+    for (let x = 0; x < 400; x += 2) {
+      const t = (x / 400) * Math.PI * 2 * cycles - exp4.time * 20;
+      const y = wy + Math.sin(t) * a * wh;
+      if (x === 0) ctx.moveTo(100 + x, y); else ctx.lineTo(100 + x, y);
+    }
+    ctx.stroke(); ctx.shadowBlur = 0;
+    for (let i = 0; i < 5; i++) {
+      const wr = ((exp4.time * 100 + i * 40) % 300);
+      const al = 1 - wr / 300;
+      ctx.strokeStyle = `rgba(0,212,170,${al * a})`; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(fx, fy, wr, -Math.PI / 3, Math.PI / 3); ctx.stroke();
+    }
+  } else {
+    ctx.strokeStyle = 'rgba(0,212,170,0.3)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(100, wy); ctx.lineTo(500, wy); ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(0,212,170,0.15)'; ctx.fillRect(520, 100, 150, 100);
+  ctx.strokeStyle = 'rgba(0,212,170,0.4)'; ctx.lineWidth = 2; ctx.strokeRect(520, 100, 150, 100);
+  ctx.fillStyle = '#00d4aa'; ctx.font = 'bold 32px Courier New'; ctx.textAlign = 'center';
+  ctx.fillText(f, 595, 150);
+  ctx.font = 'bold 16px Segoe UI'; ctx.fillText('Hz', 595, 175);
+  ctx.fillStyle = 'rgba(0,212,170,0.8)'; ctx.font = 'bold 16px Segoe UI';
+  ctx.fillText('🔊 SÓNG ÂM - ÂM THOA', W/2, 40);
+  ctx.font = '13px Segoe UI';
+  if (exp4.running) { ctx.fillStyle = '#66bb6a'; ctx.fillText('🔊 ĐANG PHÁT ÂM', W/2, 65); }
+  else { ctx.fillStyle = 'rgba(0,212,170,0.6)'; ctx.fillText('⚪ Nhấn "Phát" để nghe', W/2, 65); }
+  ctx.fillStyle = 'rgba(143,163,186,0.8)'; ctx.font = '12px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('📈 Đồ thị sóng âm', 100, wy - 40);
+  ctx.fillText('Biên độ: ' + Math.round(a * 100) + '%', 100, wy + 40);
+}
+
+// ========== EXP 5: PHẢN XẠ ==========
+let exp5 = { active: false, angle: 45 };
+
+function initExp5() { exp5.active = true; updateExp5FromInput(); }
+function setAngle5(a) { document.getElementById('i-angle5').value = a; updateExp5FromInput(); }
+
+function updateExp5FromInput() {
+  exp5.angle = +document.getElementById('i-angle5').value;
+  document.getElementById('v-angle5').textContent = exp5.angle + '°';
+  document.getElementById('d-i5').textContent = exp5.angle + '°';
+  document.getElementById('d-r5').textContent = exp5.angle + '°';
+  document.getElementById('d-sum5').textContent = (exp5.angle * 2) + '°';
+  drawExp5();
+}
+
+function drawExp5() {
+  const c = document.getElementById('canvas5');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0a1929'); bg.addColorStop(1, '#142b47');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(0,212,170,0.05)';
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  const my = H - 80, mx1 = 60, mx2 = W - 60;
+  const mg = ctx.createLinearGradient(0, my, 0, my + 20);
+  mg.addColorStop(0, '#e0e0e0'); mg.addColorStop(0.5, '#b0bec5'); mg.addColorStop(1, '#78909c');
+  ctx.fillStyle = mg; ctx.fillRect(mx1, my, mx2 - mx1, 20);
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(mx1, my, mx2 - mx1, 3);
+  ctx.fillStyle = 'rgba(143,163,186,0.9)'; ctx.font = 'bold 13px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('GƯƠNG PHẲNG', W/2, my + 45);
+  const pI = { x: W/2, y: my };
+  ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+  ctx.beginPath(); ctx.moveTo(pI.x, pI.y - 300); ctx.lineTo(pI.x, pI.y + 30); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '12px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('Pháp tuyến', pI.x + 10, pI.y - 290);
+  const ar = exp5.angle * Math.PI / 180;
+  const rl = 240;
+  const iS = { x: pI.x - Math.sin(ar) * rl, y: pI.y - Math.cos(ar) * rl };
+  const rE = { x: pI.x + Math.sin(ar) * rl, y: pI.y - Math.cos(ar) * rl };
+  const iG = ctx.createLinearGradient(iS.x, iS.y, pI.x, pI.y);
+  iG.addColorStop(0, '#ef5350'); iG.addColorStop(1, '#ff9800');
+  ctx.strokeStyle = iG; ctx.lineWidth = 3.5;
+  ctx.shadowColor = '#ff9800'; ctx.shadowBlur = 12;
+  ctx.beginPath(); ctx.moveTo(iS.x, iS.y); ctx.lineTo(pI.x, pI.y); ctx.stroke();
+  const rG = ctx.createLinearGradient(pI.x, pI.y, rE.x, rE.y);
+  rG.addColorStop(0, '#ffd54f'); rG.addColorStop(1, '#ffeb3b');
+  ctx.strokeStyle = rG;
+  ctx.beginPath(); ctx.moveTo(pI.x, pI.y); ctx.lineTo(rE.x, rE.y); ctx.stroke();
+  ctx.shadowBlur = 0;
+  drawArrow5(ctx, iS, pI, '#ef5350');
+  drawArrow5(ctx, pI, rE, '#ffd54f');
+  ctx.fillStyle = '#d32f2f'; ctx.beginPath(); ctx.arc(iS.x, iS.y, 12, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = 'rgba(239,83,80,0.4)'; ctx.beginPath(); ctx.arc(iS.x, iS.y, 20, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ff6f00'; ctx.beginPath(); ctx.arc(pI.x, pI.y, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  if (exp5.angle > 2) {
+    ctx.strokeStyle = '#00d4aa'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(pI.x, pI.y, 90, -Math.PI/2 - ar, -Math.PI/2); ctx.stroke();
+    ctx.strokeStyle = '#ffd54f';
+    ctx.beginPath(); ctx.arc(pI.x, pI.y, 90, -Math.PI/2, -Math.PI/2 + ar); ctx.stroke();
+    const lr = 120;
+    ctx.fillStyle = '#00d4aa'; ctx.font = 'bold 16px Segoe UI'; ctx.textAlign = 'center';
+    const ai = -Math.PI/2 - ar/2;
+    ctx.fillText('i = ' + exp5.angle + '°', pI.x + Math.cos(ai) * lr, pI.y + Math.sin(ai) * lr);
+    ctx.fillStyle = '#ffd54f';
+    const arr = -Math.PI/2 + ar/2;
+    ctx.fillText("i' = " + exp5.angle + '°', pI.x + Math.cos(arr) * lr, pI.y + Math.sin(arr) * lr);
+  }
+  ctx.fillStyle = '#ef5350'; ctx.font = 'bold 14px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('Tia tới (SI)', iS.x + 60, iS.y + 5);
+  ctx.fillStyle = '#ffd54f';
+  ctx.fillText('Tia phản xạ (IR)', rE.x - 60, rE.y + 5);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 16px Segoe UI';
+  ctx.fillText('I', pI.x + 15, pI.y + 30);
+  ctx.fillStyle = 'rgba(0,212,170,0.8)'; ctx.font = 'bold 16px Segoe UI';
+  ctx.fillText('💡 ĐỊNH LUẬT PHẢN XẠ', W/2, 40);
+  ctx.fillStyle = 'rgba(0,212,170,0.15)'; ctx.fillRect(20, 20, 200, 80);
+  ctx.strokeStyle = 'rgba(0,212,170,0.4)'; ctx.lineWidth = 2; ctx.strokeRect(20, 20, 200, 80);
+  ctx.fillStyle = '#00d4aa'; ctx.font = 'bold 14px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('📐 Góc tới: ' + exp5.angle + '°', 35, 45);
+  ctx.fillText("📐 Góc phản xạ: " + exp5.angle + '°', 35, 68);
+  ctx.fillStyle = '#66bb6a';
+  ctx.fillText("✅ i' = i", 35, 91);
+}
+
+function drawArrow5(ctx, from, to, color) {
+  const dx = to.x - from.x, dy = to.y - from.y;
+  const len = Math.sqrt(dx*dx + dy*dy);
+  if (len < 40) return;
+  const ux = dx/len, uy = dy/len;
+  const mx = from.x + dx * 0.55, my = from.y + dy * 0.55;
+  const s = 14;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(mx + ux * s, my + uy * s);
+  ctx.lineTo(mx - uy * s * 0.6, my + ux * s * 0.6);
+  ctx.lineTo(mx + uy * s * 0.6, my - ux * s * 0.6);
+  ctx.closePath();
+  ctx.fill();
+}
+
+// ========== EXP 6: NAM CHÂM ĐIỆN ==========
+let exp6 = { active: false, clips: [], fieldLines: [], time: 0 };
+
+function initExp6() {
+  if (!exp6.active) {
+    exp6.active = true;
+    for (let i = 0; i < 15; i++) {
+      exp6.clips.push({ x: 480 + rand(-100, 100), y: 380 + rand(-20, 20), vx: 0, vy: 0, r: rand(0, Math.PI * 2), attached: false });
+    }
+    animateExp6();
+  }
+  drawExp6();
+}
+
+function resetExp6() {
+  document.getElementById('i-amp6').value = 5;
+  document.getElementById('i-turns6').value = 10;
+  document.getElementById('i-sw6').value = 0;
+  exp6.clips.forEach(c => { c.attached = false; });
+  updateExp6Data();
+}
+
+function getFieldStrength6() {
+  const amp = +document.getElementById('i-amp6').value / 20;
+  const turns = +document.getElementById('i-turns6').value / 50;
+  const on = +document.getElementById('i-sw6').value;
+  return on * amp * 0.5 + on * turns * 0.5;
+}
+
+function animateExp6() {
+  if (!exp6.active) return;
+  const now = performance.now();
+  exp6.time += 0.016;
+  const strength = getFieldStrength6();
+  const magnetX = 320, magnetY = 250;
+  exp6.clips.forEach(c => {
+    const dx = magnetX - c.x, dy = magnetY - c.y;
+    const d = Math.sqrt(dx*dx + dy*dy);
+    if (strength > 0.1 && d < 250 * strength) {
+      c.vx += (dx / d) * strength * 1.5;
+      c.vy += (dy / d) * strength * 1.5;
+      c.attached = d < 60;
+    } else {
+      c.attached = false;
+    }
+    if (!c.attached) {
+      c.vx *= 0.95; c.vy *= 0.95;
+    }
+    c.x += c.vx; c.y += c.vy;
+    if (c.y > 420) { c.y = 420; c.vy *= -0.3; }
+    if (c.x < 30) { c.x = 30; c.vx *= -0.5; }
+    if (c.x > 670) { c.x = 670; c.vx *= -0.5; }
+  });
+  updateExp6Data();
+  drawExp6();
+  requestAnimationFrame(animateExp6);
+}
+
+function updateExp6Data() {
+  const amp = +document.getElementById('i-amp6').value;
+  const turns = +document.getElementById('i-turns6').value;
+  const on = +document.getElementById('i-sw6').value;
+  document.getElementById('v-amp6').textContent = (amp / 10).toFixed(1) + ' A';
+  document.getElementById('v-turns6').textContent = turns;
+  document.getElementById('v-sw6').textContent = on ? 'Bật' : 'Tắt';
+  document.getElementById('d-amp6').textContent = (amp / 10).toFixed(1) + ' A';
+  document.getElementById('d-turns6').textContent = turns;
+  const strength = getFieldStrength6();
+  document.getElementById('d-field6').textContent = (strength * 10).toFixed(1);
+  const attached = exp6.clips.filter(c => c.attached).length;
+  document.getElementById('d-clips6').textContent = attached;
+  document.getElementById('d-force6').textContent = !on ? 'Tắt' : strength < 0.2 ? 'Rất yếu' : strength < 0.4 ? 'Yếu' : strength < 0.6 ? 'Trung bình' : strength < 0.8 ? 'Mạnh' : 'Rất mạnh';
+}
+
+function drawExp6() {
+  const c = document.getElementById('canvas6');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0a1929'); bg.addColorStop(1, '#142b47');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(0,212,170,0.05)';
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  const tg = ctx.createLinearGradient(0, H - 60, 0, H);
+  tg.addColorStop(0, '#2a3f5f'); tg.addColorStop(1, '#1a2b45');
+  ctx.fillStyle = tg; ctx.fillRect(0, H - 60, W, 60);
+  const on = +document.getElementById('i-sw6').value;
+  const amp = +document.getElementById('i-amp6').value;
+  const turns = +document.getElementById('i-turns6').value;
+  const strength = getFieldStrength6();
+  // Battery
+  const batX = 100, batY = 400;
+  ctx.fillStyle = '#ff9800'; ctx.fillRect(batX, batY - 20, 40, 40);
+  ctx.fillStyle = '#e65100'; ctx.fillRect(batX + 40, batY - 15, 30, 30);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('+', batX + 20, batY + 5);
+  ctx.fillText('−', batX + 55, batY + 5);
+  // Wires
+  ctx.strokeStyle = on ? '#ff5252' : '#546e7a'; ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(batX + 70, batY);
+  ctx.lineTo(batX + 100, batY);
+  ctx.lineTo(batX + 100, batY - 100);
+  ctx.stroke();
+  // Coil (solenoid)
+  const cx = 320, cy = 250;
+  const coilH = 120;
+  const coilW = 80;
+  // Iron core
+  ctx.fillStyle = '#546e7a';
+  ctx.fillRect(cx - 10, cy - coilH/2 - 30, 20, coilH + 60);
+  ctx.fillStyle = '#607d8b';
+  ctx.fillRect(cx - 8, cy - coilH/2 - 28, 6, coilH + 56);
+  // Coil turns
+  const turnSpacing = coilH / turns;
+  for (let i = 0; i < turns; i++) {
+    const y = cy - coilH/2 + i * turnSpacing;
+    ctx.strokeStyle = on ? '#ff9800' : '#ff9800aa';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(cx, y, 40, 6, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  // Wire from coil to battery
+  ctx.strokeStyle = on ? '#ff5252' : '#546e7a'; ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(cx - 40, cy + coilH/2);
+  ctx.lineTo(cx - 40, batY - 50);
+  ctx.lineTo(batX + 70, batY - 50);
+  ctx.stroke();
+  // Magnetic field lines
+  if (strength > 0.05) {
+    for (let i = 0; i < 6; i++) {
+      const lineR = 60 + i * 30;
+      const alpha = strength * (1 - i * 0.12);
+      ctx.strokeStyle = `rgba(0,212,170,${alpha})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, lineR, lineR * 1.3, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+  // N/S labels
+  if (on) {
+    ctx.fillStyle = '#ef5350'; ctx.font = 'bold 18px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText('S', cx - 25, cy - coilH/2 - 35);
+    ctx.fillStyle = '#1976d2';
+    ctx.fillText('N', cx - 25, cy + coilH/2 + 55);
+  }
+  // Clips
+  exp6.clips.forEach(c => {
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.rotate(c.r + (c.attached ? Math.sin(exp6.time * 5) * 0.3 : 0));
+    ctx.strokeStyle = '#b0bec5'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-8, -3);
+    ctx.lineTo(8, -3);
+    ctx.lineTo(8, 0);
+    ctx.lineTo(-8, 0);
+    ctx.ellipse(0, 4, 8, 4, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.restore();
+  });
+  // Switch
+  const swX = 200, swY = batY - 100;
+  ctx.fillStyle = '#37474f';
+  ctx.fillRect(swX - 15, swY - 8, 30, 16);
+  ctx.fillStyle = on ? '#66bb6a' : '#ef5350';
+  ctx.beginPath();
+  if (on) {
+    ctx.arc(swX, swY, 10, 0, Math.PI * 2); ctx.fill();
+  } else {
+    ctx.arc(swX, swY, 10, 0, Math.PI * 2); ctx.fill();
+  }
+  // Title
+  ctx.fillStyle = 'rgba(0,212,170,0.8)'; ctx.font = 'bold 16px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('⚡ NAM CHÂM ĐIỆN', W/2, 40);
+  ctx.font = '13px Segoe UI';
+  if (on) { ctx.fillStyle = '#66bb6a'; ctx.fillText('🟢 NAM CHÂM ĐANG HOẠT ĐỘNG', W/2, 65); }
+  else { ctx.fillStyle = 'rgba(0,212,170,0.6)'; ctx.fillText('⚪ Bật công tắc để nam châm hoạt động', W/2, 65); }
+  // Strength meter
+  ctx.fillStyle = 'rgba(0,212,170,0.15)'; ctx.fillRect(540, 100, 130, 180);
+  ctx.strokeStyle = 'rgba(0,212,170,0.4)'; ctx.lineWidth = 2; ctx.strokeRect(540, 100, 130, 180);
+  ctx.fillStyle = '#e8eaf6'; ctx.font = 'bold 13px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('🧲 TỪ TRƯỜNG', 555, 125);
+  ctx.fillStyle = 'rgba(0,212,170,0.2)'; ctx.fillRect(555, 140, 100, 20);
+  ctx.fillStyle = '#00d4aa'; ctx.fillRect(555, 140, 100 * strength, 20);
+  ctx.fillStyle = '#8fa3ba'; ctx.font = '12px Segoe UI';
+  ctx.fillText('Cường độ: ' + (strength * 100).toFixed(0) + '%', 555, 185);
+  ctx.fillText('📎 Kẹp giấy: ' + exp6.clips.filter(c => c.attached).length, 555, 210);
+}
+
+// ========== EXP 7: QUANG HỢP ==========
+let exp7 = { active: false, running: false, time: 0, o2Bubbles: [], co2Particles: [], glucose: 0, lastTime: 0, leafAngle: 0 };
+
+function initExp7() {
+  if (!exp7.active) {
+    exp7.active = true;
+    exp7.lastTime = performance.now();
+    animateExp7();
+  }
+  drawExp7();
+}
+
+function startExp7() { exp7.running = true; if (!exp7.active) initExp7(); }
+
+function resetExp7() {
+  exp7.running = false; exp7.time = 0; exp7.o2Bubbles = []; exp7.co2Particles = []; exp7.glucose = 0;
+  updateExp7Data(); drawExp7();
+}
+
+function getRate7() {
+  const light = +document.getElementById('i-light7').value / 100;
+  const co2 = +document.getElementById('i-co27').value / 2;
+  const water = +document.getElementById('i-water7').value / 2;
+  return light * 0.5 + co2 * 0.3 + water * 0.2;
+}
+
+function animateExp7() {
+  if (!exp7.active) return;
+  const now = performance.now();
+  const dt = Math.min((now - exp7.lastTime) / 1000, 0.1);
+  exp7.lastTime = now;
+  const rate = getRate7();
+  if (exp7.running && rate > 0.1) {
+    exp7.time += dt;
+    exp7.glucose += rate * 0.5 * dt;
+    // Spawn O2 bubbles
+    if (Math.random() < rate * 0.6) {
+      exp7.o2Bubbles.push({ x: 200 + rand(-15, 15), y: 300 + rand(-10, 10), vy: rand(-2, -1), r: rand(2, 5) });
+    }
+    // Spawn CO2
+    if (Math.random() < 0.3) {
+      exp7.co2Particles.push({ x: rand(80, 140), y: 200 + rand(-20, 20), vx: rand(0.5, 1.5), vy: rand(-0.3, 0.3), life: 1, label: 'CO₂' });
+    }
+  }
+  exp7.o2Bubbles.forEach(b => { b.y += b.vy; b.r += 0.02; });
+  exp7.o2Bubbles = exp7.o2Bubbles.filter(b => b.y > -20);
+  exp7.co2Particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.life -= 0.005; });
+  exp7.co2Particles = exp7.co2Particles.filter(p => p.life > 0);
+  updateExp7Data();
+  drawExp7();
+  requestAnimationFrame(animateExp7);
+}
+
+function updateExp7Data() {
+  document.getElementById('d-time7').textContent = exp7.time.toFixed(1) + ' s';
+  document.getElementById('d-o27').textContent = exp7.o2Bubbles.length;
+  document.getElementById('d-glu7').textContent = exp7.glucose.toFixed(1);
+  const rate = getRate7();
+  let rt = !exp7.running ? 'Chưa bắt đầu' : rate < 0.2 ? 'Rất chậm' : rate < 0.4 ? 'Chậm' : rate < 0.6 ? 'Trung bình' : rate < 0.8 ? 'Nhanh' : 'Rất nhanh';
+  document.getElementById('d-rate7').textContent = rt;
+  document.getElementById('v-light7').textContent = document.getElementById('i-light7').value + '%';
+  const c = document.getElementById('i-co27').value;
+  document.getElementById('v-co27').textContent = c == 0 ? 'Ít' : c == 1 ? 'Vừa' : 'Nhiều';
+  const w = document.getElementById('i-water7').value;
+  document.getElementById('v-water7').textContent = w == 0 ? 'Ít' : w == 1 ? 'Vừa' : 'Nhiều';
+}
+
+function drawExp7() {
+  const c = document.getElementById('canvas7');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const light = +document.getElementById('i-light7').value;
+  // Sky background (brighter with more light)
+  const brightness = light / 100;
+  const skyR = Math.round(50 + brightness * 100);
+  const skyG = Math.round(70 + brightness * 130);
+  const skyB = Math.round(120 + brightness * 100);
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+  skyGrad.addColorStop(0, `rgb(${skyR}, ${skyG}, ${skyB})`);
+  skyGrad.addColorStop(1, `rgb(${Math.round(skyR*0.6)}, ${Math.round(skyG*0.7)}, ${Math.round(skyB*0.5)})`);
+  ctx.fillStyle = skyGrad; ctx.fillRect(0, 0, W, H);
+  // Sun
+  if (light > 0) {
+    const sunX = 580, sunY = 90;
+    const sg = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, 60);
+    sg.addColorStop(0, `rgba(255, 235, 59, ${brightness})`);
+    sg.addColorStop(0.5, `rgba(255, 193, 7, ${brightness * 0.7})`);
+    sg.addColorStop(1, `rgba(255, 152, 0, 0)`);
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(sunX, sunY, 60, 0, Math.PI * 2); ctx.fill();
+    // Sun rays
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2;
+      const len = 30 + brightness * 40;
+      ctx.strokeStyle = `rgba(255, 235, 59, ${brightness * 0.8})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(sunX + Math.cos(ang) * 35, sunY + Math.sin(ang) * 35);
+      ctx.lineTo(sunX + Math.cos(ang) * (35 + len), sunY + Math.sin(ang) * (35 + len));
+      ctx.stroke();
+    }
+  }
+  // Ground
+  ctx.fillStyle = '#2e7d32';
+  ctx.fillRect(0, H - 100, W, 100);
+  ctx.fillStyle = '#1b5e20';
+  ctx.fillRect(0, H - 100, W, 10);
+  // Grass texture
+  for (let x = 0; x < W; x += 15) {
+    ctx.strokeStyle = '#388e3c';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x, H - 100);
+    ctx.lineTo(x + rand(-3, 3), H - 110 - rand(0, 10));
+    ctx.stroke();
+  }
+  // Plant stem
+  const plantX = 350, plantY = H - 100;
+  ctx.strokeStyle = '#4caf50';
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.moveTo(plantX, plantY);
+  ctx.lineTo(plantX, plantY - 180);
+  ctx.stroke();
+  // Leaves
+  const leafOsc = exp7.running ? Math.sin(exp7.time * 2) * 3 : 0;
+  // Left leaf
+  ctx.fillStyle = '#66bb6a';
+  ctx.beginPath();
+  ctx.ellipse(plantX - 45, plantY - 130 + leafOsc, 45, 22, -0.3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#43a047'; ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(plantX - 10, plantY - 130); ctx.lineTo(plantX - 80, plantY - 140);
+  ctx.stroke();
+  // Right leaf
+  ctx.fillStyle = '#4caf50';
+  ctx.beginPath();
+  ctx.ellipse(plantX + 45, plantY - 150 - leafOsc, 45, 22, 0.3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(plantX + 10, plantY - 150); ctx.lineTo(plantX + 80, plantY - 160);
+  ctx.stroke();
+  // Top leaf
+  ctx.fillStyle = '#81c784';
+  ctx.beginPath();
+  ctx.ellipse(plantX, plantY - 200 + leafOsc, 30, 18, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Roots
+  ctx.strokeStyle = '#795548';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(plantX, plantY);
+  ctx.lineTo(plantX - 20, plantY + 30);
+  ctx.moveTo(plantX, plantY);
+  ctx.lineTo(plantX + 20, plantY + 30);
+  ctx.moveTo(plantX, plantY);
+  ctx.lineTo(plantX - 8, plantY + 40);
+  ctx.stroke();
+  // CO2 particles
+  exp7.co2Particles.forEach(p => {
+    ctx.fillStyle = `rgba(150, 150, 160, ${p.life * 0.8})`;
+    ctx.font = 'bold 14px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText(p.label, p.x, p.y);
+  });
+  // O2 bubbles
+  exp7.o2Bubbles.forEach(b => {
+    const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+    g.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+    g.addColorStop(1, 'rgba(100, 220, 255, 0.3)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)'; ctx.lineWidth = 1; ctx.stroke();
+    if (b.y < 200) {
+      ctx.fillStyle = `rgba(100, 220, 255, ${Math.min(1, (200 - b.y) / 100)})`;
+      ctx.font = 'bold 11px Segoe UI'; ctx.textAlign = 'center';
+      ctx.fillText('O₂', b.x, b.y - 8);
+    }
+  });
+  // Labels
+  ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = 'bold 16px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('🌿 QUANG HỢP Ở CÂY XANH', W/2, 30);
+  // Info box
+  ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(20, 55, 280, 60);
+  ctx.fillStyle = '#fff'; ctx.font = '13px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂', 30, 80);
+  ctx.fillStyle = '#a5d6a7';
+  ctx.fillText('Nhờ: ánh sáng + diệp lục', 30, 100);
+  // Status
+  if (exp7.running) {
+    ctx.fillStyle = '#66bb6a'; ctx.font = 'bold 14px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText('🌱 ĐANG QUANG HỢP', W/2, 140);
+  }
+  // O2 indicator
+  if (exp7.o2Bubbles.length > 0) {
+    ctx.fillStyle = 'rgba(100, 220, 255, 0.9)'; ctx.font = 'bold 14px Segoe UI'; ctx.textAlign = 'right';
+    ctx.fillText('🫧 O₂: ' + exp7.o2Bubbles.length, W - 30, 80);
+    ctx.fillText('🍬 Glucose: ' + exp7.glucose.toFixed(1), W - 30, 105);
+  }
+}
+
+// ========== EXP 8: HÔ HẤP ==========
+let exp8 = { active: false, running: false, time: 0, co2Particles: [], o2Particles: [], heartBeats: [], lastTime: 0, breathPhase: 0 };
+
+function initExp8() {
+  if (!exp8.active) {
+    exp8.active = true;
+    exp8.lastTime = performance.now();
+    animateExp8();
+  }
+  drawExp8();
+}
+
+function startExp8() { exp8.running = true; if (!exp8.active) initExp8(); }
+
+function resetExp8() {
+  exp8.running = false; exp8.time = 0; exp8.co2Particles = []; exp8.o2Particles = []; exp8.heartBeats = [];
+  document.getElementById('i-act8').value = 0;
+  updateExp8Data(); drawExp8();
+}
+
+function getHeartRate8() { return 75 + (+document.getElementById('i-act8').value) * 25; }
+function getBreathRate8() { return 16 + (+document.getElementById('i-act8').value) * 6; }
+
+function animateExp8() {
+  if (!exp8.active) return;
+  const now = performance.now();
+  const dt = Math.min((now - exp8.lastTime) / 1000, 0.1);
+  exp8.lastTime = now;
+  if (exp8.running) {
+    exp8.time += dt;
+    const activity = +document.getElementById('i-act8').value;
+    const hr = getHeartRate8();
+    const br = getBreathRate8();
+    // Heart beats
+    const beatInterval = 60 / hr;
+    if (Math.random() < dt / beatInterval * 3) {
+      exp8.heartBeats.push({ x: 350, y: 200, r: 20, life: 1 });
+    }
+    // CO2 out
+    if (Math.random() < (br / 60) * dt * 3) {
+      exp8.co2Particles.push({ x: 350 + rand(-20, 20), y: 350, vx: rand(-1, 1), vy: rand(-1.5, -0.5), life: 1, label: 'CO₂' });
+    }
+    // O2 in
+    if (Math.random() < (br / 60) * dt * 3) {
+      exp8.o2Particles.push({ x: rand(100, 200), y: rand(150, 250), vx: rand(0.5, 1.5), vy: rand(-0.3, 0.3), life: 1, label: 'O₂' });
+    }
+  }
+  exp8.heartBeats.forEach(b => { b.r += 3; b.life -= 0.05; });
+  exp8.heartBeats = exp8.heartBeats.filter(b => b.life > 0);
+  exp8.co2Particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.life -= 0.008; });
+  exp8.co2Particles = exp8.co2Particles.filter(p => p.life > 0);
+  exp8.o2Particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.life -= 0.008; });
+  exp8.o2Particles = exp8.o2Particles.filter(p => p.life > 0);
+  updateExp8Data();
+  drawExp8();
+  requestAnimationFrame(animateExp8);
+}
+
+function updateExp8Data() {
+  document.getElementById('d-time8').textContent = exp8.time.toFixed(1) + ' s';
+  document.getElementById('d-heart8').textContent = getHeartRate8();
+  document.getElementById('d-breath8').textContent = getBreathRate8();
+  document.getElementById('d-co28').textContent = exp8.co2Particles.length;
+  const energy = exp8.time * (1 + (+document.getElementById('i-act8').value) * 2);
+  document.getElementById('d-energy8').textContent = energy.toFixed(0);
+  const a = document.getElementById('i-act8').value;
+  document.getElementById('v-act8').textContent = ['Nghỉ', 'Nhẹ', 'Vừa', 'Mạnh'][a];
+}
+
+function drawExp8() {
+  const c = document.getElementById('canvas8');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0a1929'); bg.addColorStop(1, '#142b47');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(0,212,170,0.05)';
+  for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  // Body outline
+  const cx = 350, cy = 250;
+  // Body
+  ctx.fillStyle = 'rgba(239, 83, 80, 0.15)';
+  ctx.strokeStyle = '#ef5350'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 90, 150, 0, 0, Math.PI * 2);
+  ctx.fill(); ctx.stroke();
+  // Head
+  ctx.beginPath(); ctx.arc(cx, cy - 180, 40, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  // Lungs
+  const breathScale = 1 + Math.sin(exp8.time * 3) * 0.05;
+  ctx.fillStyle = 'rgba(179, 229, 252, 0.5)';
+  ctx.strokeStyle = '#29b6f6'; ctx.lineWidth = 2;
+  // Left lung
+  ctx.beginPath();
+  ctx.ellipse(cx - 30, cy - 40, 30 * breathScale, 55 * breathScale, 0, 0, Math.PI * 2);
+  ctx.fill(); ctx.stroke();
+  // Right lung
+  ctx.beginPath();
+  ctx.ellipse(cx + 30, cy - 40, 30 * breathScale, 55 * breathScale, 0, 0, Math.PI * 2);
+  ctx.fill(); ctx.stroke();
+  // Trachea
+  ctx.strokeStyle = '#4fc3f7'; ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - 140);
+  ctx.lineTo(cx, cy - 90);
+  ctx.stroke();
+  // Branch
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - 90);
+  ctx.lineTo(cx - 30, cy - 60);
+  ctx.moveTo(cx, cy - 90);
+  ctx.lineTo(cx + 30, cy - 60);
+  ctx.stroke();
+  // Heart
+  const hr = getHeartRate8();
+  const beatInterval = 60 / hr;
+  const phase = (exp8.time % beatInterval) / beatInterval;
+  const heartScale = 1 + Math.sin(phase * Math.PI * 2) * 0.15;
+  ctx.fillStyle = '#ef5350';
+  ctx.strokeStyle = '#b71c1c'; ctx.lineWidth = 2;
+  ctx.save();
+  ctx.translate(cx + 15, cy + 40);
+  ctx.scale(heartScale, heartScale);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(-15, -15, -30, 5, 0, 25);
+  ctx.bezierCurveTo(30, 5, 15, -15, 0, 0);
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+  // Heartbeats pulses
+  exp8.heartBeats.forEach(b => {
+    ctx.strokeStyle = `rgba(239, 83, 80, ${b.life * 0.5})`;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx + 15, cy + 40, b.r, 0, Math.PI * 2); ctx.stroke();
+  });
+  // CO2 particles out
+  exp8.co2Particles.forEach(p => {
+    ctx.fillStyle = `rgba(150, 150, 160, ${p.life * 0.9})`;
+    ctx.font = 'bold 14px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText(p.label, p.x, p.y);
+  });
+  // O2 particles in
+  exp8.o2Particles.forEach(p => {
+    ctx.fillStyle = `rgba(100, 220, 255, ${p.life * 0.9})`;
+    ctx.font = 'bold 14px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText(p.label, p.x, p.y);
+  });
+  // Arrows
+  ctx.strokeStyle = '#66bb6a'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx - 100, cy - 40); ctx.lineTo(cx - 60, cy - 40);
+  ctx.stroke();
+  ctx.fillStyle = '#66bb6a';
+  ctx.beginPath();
+  ctx.moveTo(cx - 60, cy - 45);
+  ctx.lineTo(cx - 50, cy - 40);
+  ctx.lineTo(cx - 60, cy - 35);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#66bb6a'; ctx.font = 'bold 13px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('O₂ vào', cx - 90, cy - 50);
+  // CO2 out
+  ctx.strokeStyle = '#78909c'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx + 100, cy - 40); ctx.lineTo(cx + 60, cy - 40);
+  ctx.stroke();
+  ctx.fillStyle = '#78909c';
+  ctx.beginPath();
+  ctx.moveTo(cx + 100, cy - 45);
+  ctx.lineTo(cx + 90, cy - 40);
+  ctx.lineTo(cx + 100, cy - 35);
+  ctx.closePath(); ctx.fill();
+  ctx.fillText('CO₂ ra', cx + 90, cy - 50);
+  // Title
+  ctx.fillStyle = 'rgba(0,212,170,0.8)'; ctx.font = 'bold 16px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('💨 HÔ HẤP TẾ BÀO', W/2, 40);
+  // Status
+  ctx.font = '13px Segoe UI';
+  if (exp8.running) { ctx.fillStyle = '#66bb6a'; ctx.fillText('🟢 ĐANG HÔ HẤP', W/2, 65); }
+  else { ctx.fillStyle = 'rgba(0,212,170,0.6)'; ctx.fillText('⚪ Nhấn "Bắt đầu"', W/2, 65); }
+  // Equation
+  ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(20, 90, 280, 50);
+  ctx.fillStyle = '#fff'; ctx.font = '13px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP', 30, 115);
+  // Info panel right
+  ctx.fillStyle = 'rgba(0,212,170,0.15)'; ctx.fillRect(540, 100, 130, 180);
+  ctx.strokeStyle = 'rgba(0,212,170,0.4)'; ctx.lineWidth = 2; ctx.strokeRect(540, 100, 130, 180);
+  ctx.fillStyle = '#e8eaf6'; ctx.font = 'bold 13px Segoe UI'; ctx.textAlign = 'left';
+  ctx.fillText('📊 CHỈ SỐ', 555, 125);
+  ctx.fillStyle = '#8fa3ba'; ctx.font = '12px Segoe UI';
+  ctx.fillText('❤️ Tim: ' + hr + ' bpm', 555, 150);
+  ctx.fillText('🫁 Thở: ' + getBreathRate8() + '/ph', 555, 175);
+  ctx.fillText('💨 CO₂: ' + exp8.co2Particles.length, 555, 200);
+  ctx.fillText('⚡ ATP: ' + (exp8.time * (1 + (+document.getElementById('i-act8').value) * 2)).toFixed(0), 555, 225);
+  ctx.fillText('🏃 ' + ['Nghỉ', 'Nhẹ', 'Vừa', 'Mạnh'][+document.getElementById('i-act8').value], 555, 250);
+}
+
+// ========== REPORT ==========
+function renderReport() {
+  const expNames = {
+    exp1: '💧 Bay hơi - Ngưng tụ',
+    exp2: '❄️ Nóng chảy - Đông đặc',
+    exp3: '⚗️ Tốc độ phản ứng',
+    exp4: '🔊 Sóng âm',
+    exp5: '💡 Phản xạ ánh sáng',
+    exp6: '⚡ Nam châm điện',
+    exp7: '🌿 Quang hợp',
+    exp8: '💨 Hô hấp tế bào'
+  };
+  
+  document.getElementById('report-exp').textContent = progress.experiments.size;
+  document.getElementById('report-quiz').textContent = progress.quizCorrect;
+  const total = progress.experiments.size / 8 * 50 + progress.quizCorrect / 30 * 50;
+  document.getElementById('report-percent').textContent = Math.round(total) + '%';
+  
+  const pct = total;
+  const badge = pct < 20 ? '🌱' : pct < 40 ? '🌿' : pct < 60 ? '🌳' : pct < 80 ? '🏆' : '👑';
+  document.getElementById('report-badge').textContent = badge;
+  
+  const timeline = document.getElementById('timeline-list');
+  timeline.innerHTML = '';
+  
+  Object.keys(expNames).forEach((key, i) => {
+    const done = progress.experiments.has(key);
+    const item = document.createElement('div');
+    item.className = 'timeline-item ' + (done ? 'done' : 'pending');
+    item.innerHTML = `
+      <div class="ti-time">${done ? '✅ Đã hoàn thành' : '⏳ Chưa làm'}</div>
+      <div class="ti-content">${expNames[key]}</div>
+    `;
+    timeline.appendChild(item);
+  });
+  
+  // Quiz item
+  const quizItem = document.createElement('div');
+  quizItem.className = 'timeline-item ' + (progress.quizCorrect > 0 ? 'done' : 'pending');
+  quizItem.innerHTML = `
+    <div class="ti-time">${progress.quizCorrect > 0 ? '✅ Đã làm: ' + progress.quizCorrect + '/30 câu đúng' : '⏳ Chưa làm'}</div>
+    <div class="ti-content">📝 Kiểm tra kiến thức</div>
+  `;
+  timeline.appendChild(quizItem);
+}
+
+function resetReport() {
+  if (!confirm('Bạn có chắc muốn xóa toàn bộ tiến trình?')) return;
+  progress.experiments = new Set();
+  progress.quizCorrect = 0;
+  progress.quizAnswered = 0;
+  saveProgress();
+  renderReport();
+}
+
+// ========== QUIZ ==========
+const quizData = [
+  { q: 'Bay hơi là quá trình chuyển từ thể nào sang thể nào?', opts: ['Rắn → Lỏng', 'Lỏng → Khí', 'Khí → Lỏng', 'Rắn → Khí'], ans: 1, exp: 'Bay hơi: Lỏng → Khí, xảy ra ở bề mặt chất lỏng.' },
+  { q: 'Tốc độ bay hơi KHÔNG phụ thuộc vào:', opts: ['Nhiệt độ', 'Diện tích mặt thoáng', 'Gió', 'Khối lượng riêng'], ans: 3, exp: 'Tốc độ bay hơi phụ thuộc nhiệt độ, diện tích, gió và bản chất chất lỏng.' },
+  { q: 'Nước đá nóng chảy ở nhiệt độ:', opts: ['-10°C', '0°C', '50°C', '100°C'], ans: 1, exp: 'Nước đá nóng chảy ở 0°C.' },
+  { q: 'Nước sôi ở nhiệt độ (điều kiện thường):', opts: ['50°C', '80°C', '100°C', '150°C'], ans: 2, exp: 'Nước sôi ở 100°C ở áp suất khí quyển tiêu chuẩn.' },
+  { q: 'Đông đặc là quá trình:', opts: ['Rắn → Lỏng', 'Lỏng → Rắn', 'Lỏng → Khí', 'Khí → Lỏng'], ans: 1, exp: 'Đông đặc: Lỏng → Rắn. Ví dụ: nước đông thành đá ở 0°C.' },
+  { q: 'Yếu tố nào KHÔNG làm tăng tốc độ phản ứng?', opts: ['Tăng nhiệt độ', 'Tăng nồng độ', 'Nghiền nhỏ', 'Giảm nhiệt độ'], ans: 3, exp: 'Giảm nhiệt độ làm GIẢM tốc độ phản ứng.' },
+  { q: 'Nghiền nhỏ viên sủi sẽ làm phản ứng:', opts: ['Chậm hơn', 'Không đổi', 'Nhanh hơn', 'Đảo ngược'], ans: 2, exp: 'Nghiền nhỏ tăng diện tích tiếp xúc → phản ứng nhanh hơn.' },
+  { q: 'Âm thanh được tạo ra khi:', opts: ['Vật đứng yên', 'Vật dao động', 'Vật nóng lên', 'Vật phát sáng'], ans: 1, exp: 'Nguồn âm là vật dao động.' },
+  { q: 'Tần số âm càng lớn thì âm:', opts: ['Càng trầm', 'Càng bổng', 'Càng to', 'Càng nhỏ'], ans: 1, exp: 'Tần số lớn → âm cao (bổng).' },
+  { q: 'Biên độ dao động càng lớn thì âm:', opts: ['Càng trầm', 'Càng bổng', 'Càng to', 'Càng nhỏ'], ans: 2, exp: 'Biên độ lớn → âm to.' },
+  { q: 'Tai người nghe được âm có tần số:', opts: ['0-20 Hz', '20-20000 Hz', '>20000 Hz', '0-100 Hz'], ans: 1, exp: 'Tai người nghe được 20 Hz - 20 000 Hz.' },
+  { q: 'Âm KHÔNG truyền được trong:', opts: ['Rắn', 'Lỏng', 'Khí', 'Chân không'], ans: 3, exp: 'Chân không không có hạt vật chất để dao động.' },
+  { q: 'Góc tới bằng 30° thì góc phản xạ bằng:', opts: ['15°', '30°', '60°', '90°'], ans: 1, exp: 'Định luật phản xạ: i\' = i = 30°.' },
+  { q: 'Góc phản xạ là góc giữa:', opts: ['Tia phản xạ và gương', 'Tia phản xạ và pháp tuyến', 'Tia phản xạ và tia tới', 'Tia tới và gương'], ans: 1, exp: 'Góc phản xạ: giữa tia phản xạ và pháp tuyến.' },
+  { q: 'Khi tia tới vuông góc với gương (i=0°), tia phản xạ:', opts: ['Bật ngược lại', 'Đi ngang', 'Đi xuống', 'Mất đi'], ans: 0, exp: 'i=0° → tia phản xạ bật ngược theo đúng đường tia tới.' },
+  { q: 'Nam châm điện được tạo từ:', opts: ['Chỉ ống dây', 'Ống dây + lõi sắt + dòng điện', 'Chỉ lõi sắt', 'Chỉ pin'], ans: 1, exp: 'Nam châm điện: ống dây + lõi sắt non + dòng điện.' },
+  { q: 'Từ trường nam châm điện mạnh hơn khi:', opts: ['Giảm dòng điện', 'Giảm số vòng', 'Tăng dòng điện và số vòng', 'Bỏ lõi sắt'], ans: 2, exp: 'Tăng dòng điện và tăng số vòng dây → từ trường mạnh hơn.' },
+  { q: 'Quang hợp tạo ra khí:', opts: ['CO₂', 'O₂', 'N₂', 'H₂'], ans: 1, exp: 'Quang hợp nhả khí O₂ ra môi trường.' },
+  { q: 'Quang hợp cần điều kiện gì?', opts: ['Bóng tối', 'Ánh sáng + CO₂ + H₂O', 'Chỉ ánh sáng', 'Chỉ nước'], ans: 1, exp: 'Quang hợp cần ánh sáng, CO₂ và H₂O.' },
+  { q: 'Sản phẩm của quang hợp là:', opts: ['Glucose + O₂', 'CO₂ + H₂O', 'Chỉ O₂', 'Chỉ glucose'], ans: 0, exp: 'Quang hợp: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.' },
+  { q: 'Hô hấp tế bào tạo ra:', opts: ['CO₂ + H₂O + Năng lượng', 'Glucose + O₂', 'Chỉ CO₂', 'Chỉ O₂'], ans: 0, exp: 'Hô hấp: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP.' },
+  { q: 'Hô hấp tế bào diễn ra khi nào?', opts: ['Chỉ ban ngày', 'Chỉ ban đêm', 'Cả ngày lẫn đêm', 'Khi có ánh sáng'], ans: 2, exp: 'Hô hấp diễn ra cả ngày lẫn đêm ở mọi tế bào sống.' },
+  { q: 'Khi vận động mạnh, nhịp tim và nhịp thở:', opts: ['Giảm', 'Không đổi', 'Tăng', 'Tăng rồi giảm'], ans: 2, exp: 'Vận động mạnh → cần nhiều năng lượng → tim đập nhanh, thở mạnh.' },
+  { q: 'Quá trình nào nhả O₂ ra môi trường?', opts: ['Hô hấp', 'Quang hợp', 'Bay hơi', 'Đông đặc'], ans: 1, exp: 'Quang hợp nhả O₂, hô hấp tiêu thụ O₂.' },
+  { q: 'Mối quan hệ giữa quang hợp và hô hấp:', opts: ['Giống nhau', 'Ngược chiều nhau', 'Không liên quan', 'Cùng chiều'], ans: 1, exp: 'Sản phẩm của quá trình này là nguyên liệu của quá trình kia → ngược chiều.' },
+  { q: 'Định luật bảo toàn khối lượng phát biểu:', opts: ['Khối lượng tăng', 'Khối lượng giảm', 'Tổng khối lượng chất phản ứng = tổng khối lượng sản phẩm', 'Khối lượng không xác định'], ans: 2, exp: 'ĐLBTKL: tổng m chất phản ứng = tổng m chất sản phẩm.' },
+  { q: 'Đơn vị tốc độ trong hệ SI:', opts: ['km/h', 'm/s', 'cm/s', 'kg/m³'], ans: 1, exp: 'Hệ SI: m/s.' },
+  { q: 'Công thức tính tốc độ:', opts: ['v = s×t', 'v = s/t', 'v = t/s', 'v = s+t'], ans: 1, exp: 'v = s/t (quãng đường / thời gian).' },
+  { q: '1 m/s bằng bao nhiêu km/h?', opts: ['0.36', '3.6', '36', '360'], ans: 1, exp: '1 m/s = 3,6 km/h.' },
+  { q: 'Ảnh qua gương phẳng là:', opts: ['Ảnh thật', 'Ảnh ảo, bằng vật', 'Ảnh lớn hơn vật', 'Ảnh ngược chiều'], ans: 1, exp: 'Gương phẳng cho ảnh ảo, cao bằng vật, đối xứng qua gương.' }
+];
+
+let quizState = { correct: 0, wrong: 0, answered: new Set() };
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  quizState = { correct: 0, wrong: 0, answered: new Set() };
+  quizData.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-item';
+    card.id = 'qitem-' + idx;
+    const letters = ['A', 'B', 'C', 'D'];
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${idx + 1}</div>
+        <span class="q-level">Trắc nghiệm</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="q-options">
+        ${item.opts.map((opt, i) => `
+          <div class="q-opt" onclick="checkQuiz(${idx}, ${i})">
+            <span class="opt-letter">${letters[i]}.</span>
+            <span>${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="q-explain" id="qexplain-${idx}">
+        <strong>💡 Giải thích:</strong> ${item.exp}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+  updateQuizScore();
+}
+
+function checkQuiz(idx, choice) {
+  if (quizState.answered.has(idx)) return;
+  quizState.answered.add(idx);
+  const card = document.getElementById('qitem-' + idx);
+  const opts = card.querySelectorAll('.q-opt');
+  const item = quizData[idx];
+  opts.forEach(o => o.classList.add('disabled'));
+  opts[item.ans].classList.add('correct');
+  if (choice === item.ans) {
+    quizState.correct++;
+    card.classList.add('correct');
+    progress.quizCorrect++;
+  } else {
+    quizState.wrong++;
+    opts[choice].classList.add('wrong');
+    card.classList.add('wrong');
+  }
+  progress.quizAnswered = quizState.answered.size;
+  saveProgress();
+  document.getElementById('qexplain-' + idx).classList.add('show');
+  updateQuizScore();
+}
+
+function updateQuizScore() {
+  document.getElementById('quiz-correct').textContent = quizState.correct;
+  document.getElementById('quiz-wrong').textContent = quizState.wrong;
+  document.getElementById('quiz-percent').textContent = Math.round(quizState.answered.size / quizData.length * 100) + '%';
+}
+
+// ========== EVENT LISTENERS ==========
+document.getElementById('i-temp1').addEventListener('input', updateExp1Data);
+document.getElementById('i-area1').addEventListener('input', updateExp1Data);
+document.getElementById('i-wind1').addEventListener('input', updateExp1Data);
+document.getElementById('i-temp2').addEventListener('input', updateExp2FromInput);
+document.getElementById('i-temp3').addEventListener('input', updateExp3Data);
+document.getElementById('i-size3').addEventListener('input', updateExp3Data);
+document.getElementById('i-conc3').addEventListener('input', updateExp3Data);
+document.getElementById('i-freq4').addEventListener('input', updateExp4FromInput);
+document.getElementById('i-amp4').addEventListener('input', updateExp4FromInput);
+document.getElementById('i-angle5').addEventListener('input', updateExp5FromInput);
+document.getElementById('i-amp6').addEventListener('input', updateExp6Data);
+document.getElementById('i-turns6').addEventListener('input', updateExp6Data);
+document.getElementById('i-sw6').addEventListener('input', updateExp6Data);
+document.getElementById('i-light7').addEventListener('input', updateExp7Data);
+document.getElementById('i-co27').addEventListener('input', updateExp7Data);
+document.getElementById('i-water7').addEventListener('input', updateExp7Data);
+document.getElementById('i-act8').addEventListener('input', updateExp8Data);
+
+// ========== INIT ==========
+createHeaderBubbles();
+loadProgress();
+</script>
+
+</body>
+</html>
